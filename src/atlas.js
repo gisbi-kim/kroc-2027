@@ -3,16 +3,20 @@ let atlasID=defaultFocus,atlasAuthors=false,atlasObserver;
 const atlasExtent=[0,1].map(axis=>2*Math.max(...Object.values(atlasData).map(row=>Math.abs(row[axis]))));
 const markerNames=['포스터','일반 구두','우수논문 후보'];
 const markerType=p=>p.kind==='포스터'?0:['TA1','TA2'].includes(p.s)?2:1;
-const atlasView={zoom:1,x:0,y:0,query:'',field:-1,shape:-1};
+const atlasView={zoom:1,x:0,y:0,query:'',field:-1,shape:-1,listTop:0,showRanks:false};
 const atlasColors=['#1966d8','#078579','#dd7222','#8555d2','#c54278','#1384a2','#767b13','#744230','#636f87','#b82d39'];
 function focusPaper(id){
  if(!papers.has(id))return;
  const inside=mode==='atlas';
- if(id===atlasID&&inside&&!activePaper){$('atlasReset').click();return}
+ const keepList=inside&&atlasView.shape>=0;
+ if(id===atlasID&&inside&&!activePaper){
+  if(keepList)buildAtlas();else $('atlasReset').click();
+  return
+ }
  navigate(()=>{
   if(!inside)setMode('atlas');
   activePaper='';atlasID=id;
-  Object.assign(atlasView,{query:'',field:-1,shape:-1});
+  if(!keepList)Object.assign(atlasView,{query:'',field:-1,shape:-1,listTop:0,showRanks:false});
   if(!inside)Object.assign(atlasView,{zoom:1,x:0,y:0});
   else if(atlasView.zoom>1){atlasView.x=atlasData[id][0];atlasView.y=atlasData[id][1]}
  },{keep:inside});
@@ -33,16 +37,21 @@ function buildAtlas(){
  <button id="atlasOut" aria-label="지도 축소">−</button><button id="atlasIn" aria-label="지도 확대">＋</button><button id="atlasReset">전체 보기</button></div>
  <div class="atlasSearch" id="atlasSearch"></div>
  <div class="markerKeys" role="group" aria-label="강조할 발표 유형">${markerNames.map((label,i)=>`<button data-shape="${i}"><i aria-hidden="true"></i>${label}</button>`).join('')}</div>
+ <button id="jumpList" hidden></button>
  <div class="atlasPlot"><canvas id="atlasCanvas" aria-label="논문 임베딩 지도. 위 검색창에서 키보드로 논문을 선택할 수 있습니다."></canvas><div hidden id="atlasTip" class="atlasTip"></div></div>
  <div class="atlasLegend">${fields.map((f,i)=>`<button data-field="${i}"><i style="background:${atlasColors[i]}"></i>${esc(f.name)}</button>`).join('')}</div>
  <div class="atlasHint"><b id="atlasCount"></b> · 점의 색은 세션 분야, 그룹은 주제 유사도를 나타냅니다. 선은 유사 논문 5편을 연결합니다.<br>휠로 확대하고 드래그로 이동하세요. 휴대폰에서는 ＋, − 버튼을 사용하세요.</div>
  </section>
- <aside class="atlasAside"><div class="atlasMain"><div class="atlasMeta">${sel.id}　·　${markerNames[markerType(sel)]}　·　${sel.translation?'제목 + 초록':'제목만 사용'}</div>
+ <aside class="atlasAside">
+ <div id="atlasBrowse" hidden><div class="browseHead"><strong id="browseCount" aria-live="polite"></strong><button id="clearBrowse">필터 해제</button></div>
+ <div class="browseHint">제목을 누르면 지도에 위치가 표시됩니다.</div>
+ <div id="browseRows" tabindex="0" aria-label="발표 유형별 논문 목록"></div></div>
+ <div id="atlasDetail"><button id="backToList" hidden></button><div class="atlasMain"><div class="atlasMeta">${sel.id}　·　${markerNames[markerType(sel)]}　·　${sel.translation?'제목 + 초록':'제목만 사용'}</div>
  <h2>${esc(sel.title)}</h2><p>${esc(sel.authors)}</p>
  ${sel.brief?`<p>${sel.translation?'AI 요약':'제목 기반'} · ${esc(sel.brief)}</p>`:''}
  <div class="atlasActions"><button data-paper="${sel.id}">${sel.translation?'한영 초록 보기':'논문 정보 보기'}</button><button id="atlasLocal">주변 확대</button><button data-date="${sel.day.slice(-2)}">${when(sel)} 시간표</button></div></div>
  <div class="atlasTabs"><button id="nearPapers">유사 논문 TOP 5</button><button id="nearAuthors">관련 저자 TOP 5</button></div>
- <div id="atlasResults"></div></aside></div>
+ <div id="atlasResults"></div></div></aside></div>
  <details class="atlasFoot"><summary>유사도와 지도는 어떻게 계산했나요?</summary>
  논문 제목과 학회 초록 원문을 이어 붙여 Qwen3-Embedding-0.6B로 1,024차원 벡터를 만들었습니다. 초록을 확보하지 못했거나 본문이 너무 짧은 경우 제목만 사용했습니다. 번역과 요약은 계산에 넣지 않았습니다.<br>
  순위는 원본 벡터의 코사인 유사도 순입니다. 주변 논문 12편과의 연결을 바탕으로 Leiden 알고리즘이 찾은 13개 군집을 t-SNE에 반영했습니다. 군집 사이를 넓히고 점의 겹침을 줄여 화면 거리와 순위가 다를 수 있습니다. 발표 유형, 분야와 검색은 점의 강조에만 적용하며 순위는 전체 논문에서 계산합니다.<br>
@@ -101,6 +110,45 @@ function buildAtlas(){
   }
   if(hover)marker(hover,radius+4,atlasColors[hover.f],'white',2);
  }
+ const rows=$('browseRows');
+ function browse(hits){
+  const enabled=v.shape>=0,listing=enabled&&!v.showRanks;
+  $('atlasBrowse').hidden=!listing;
+  $('atlasDetail').hidden=listing;
+  $('jumpList').hidden=!listing;
+  $('backToList').hidden=!enabled;
+  if(!enabled){rows.replaceChildren();return}
+  const label=markerNames[v.shape]+' · '+hits.length+'편';
+  $('browseCount').textContent=label;
+  $('backToList').textContent='← '+label+' 목록';
+  $('jumpList').textContent=label+' 목록 보기 ↓';
+  if(!listing)return;
+  rows.innerHTML=hits.length?hits.map(({p,id,f},i)=>`<article class="atlasRow browseItem" data-item="${id}" ${id===atlasID?'aria-current="true"':''}>
+   <span>${i+1}</span><div><small><b style="color:${atlasColors[f]}">${id}</b> · ${when(p)} ${time(p)} · ${esc(roomName(p.room))}</small>
+   <button data-focus="${id}">${esc(p.title)}</button><small>${esc(p.authors)}</small>
+   <button class="readNear" data-paper="${id}">${p.translation?'한영 초록':'논문 정보'}</button>
+   <button class="readNear" data-rank="${id}">유사 논문 TOP 5 →</button></div></article>`).join(''):'<p class="atlasHint">조건에 맞는 논문이 없습니다. 검색어나 분야를 바꿔 보세요.</p>';
+  rows.scrollTop=v.listTop;
+ }
+ rows.onscroll=()=>{if(rows.isConnected&&!$('atlasBrowse').hidden)v.listTop=rows.scrollTop};
+ rows.onpointerover=e=>{
+  const item=e.target.closest('[data-item]');
+  if(item&&hover?.id!==item.dataset.item){hover=byID.get(item.dataset.item);paint()}
+ };
+ rows.onpointerleave=()=>{hover=null;paint()};
+ rows.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  v.listTop=rows.scrollTop;
+  if(b.dataset.rank){v.showRanks=true;atlasAuthors=false;focusPaper(b.dataset.rank)}
+  else if(b.dataset.focus&&narrow.matches)canvas.scrollIntoView({block:'center'});
+ };
+ $('clearBrowse').onclick=()=>$('atlasReset').click();
+ $('jumpList').onclick=()=>$('atlasBrowse').scrollIntoView({block:'start',behavior:'smooth'});
+ $('backToList').onclick=()=>{v.showRanks=false;filter()};
+ function changed(){
+  v.listTop=0;v.showRanks=false;hover=null;tip.hidden=true;
+  filter()
+ }
  function filter(){
   const terms=v.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const hits=dots.filter(d=>(v.shape<0||v.shape===d.shape)&&(v.field<0||v.field===d.f)&&terms.every(q=>d.p.index.includes(q)));
@@ -110,21 +158,22 @@ function buildAtlas(){
   $('atlasField').value=String(v.field);
   document.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.field===v.field));
   if(terms.length)hits.sort((a,b)=>Number(b.id.toLowerCase()===terms[0])-Number(a.id.toLowerCase()===terms[0])||Number(b.p.title.toLowerCase().includes(terms[0]))-Number(a.p.title.toLowerCase().includes(terms[0])));
-  $('atlasSearch').innerHTML=!terms.length?'':hits.length?hits.map(d=>`<button data-focus="${d.id}"><b>${d.id}</b>　${esc(d.p.title)}</button>`).join(''):'<p class="atlasHint">검색 결과가 없습니다.</p>';
+  browse(hits);
+  $('atlasSearch').innerHTML=v.shape>=0||!terms.length?'':hits.length?hits.map(d=>`<button data-focus="${d.id}"><b>${d.id}</b>　${esc(d.p.title)}</button>`).join(''):'<p class="atlasHint">검색 결과가 없습니다.</p>';
   paint()
  }
- $('atlasQuery').oninput=e=>{v.query=e.target.value;filter()};
- $('atlasQuery').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('atlasSearch').querySelector('button')?.click()};
- document.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{v.shape=v.shape===+b.dataset.shape?-1:+b.dataset.shape;filter()});
- $('atlasField').onchange=e=>{v.field=+e.target.value;filter()};
- document.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{v.field=v.field===+b.dataset.field?-1:+b.dataset.field;filter()});
+ $('atlasQuery').oninput=e=>{v.query=e.target.value;changed()};
+ $('atlasQuery').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)document.querySelector('#atlasSearch button,#browseRows [data-focus]')?.click()};
+ document.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{v.shape=v.shape===+b.dataset.shape?-1:+b.dataset.shape;changed()});
+ $('atlasField').onchange=e=>{v.field=+e.target.value;changed()};
+ document.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{v.field=v.field===+b.dataset.field?-1:+b.dataset.field;changed()});
  function zoom(f,x=w/2,y=h/2){
   const before=v.zoom;v.zoom=Math.max(1,Math.min(28,before*f));
   v.x+=(x-w/2)*(1-before/v.zoom)/scale;v.y+=(y-h/2)*(1-before/v.zoom)/scale;
   if(v.zoom===1){v.x=0;v.y=0}paint()
  }
  $('atlasIn').onclick=()=>zoom(1.6);$('atlasOut').onclick=()=>zoom(1/1.6);
- $('atlasReset').onclick=()=>{Object.assign(v,{zoom:1,x:0,y:0,field:-1,shape:-1,query:''});$('atlasQuery').value='';filter()};
+ $('atlasReset').onclick=()=>{Object.assign(v,{zoom:1,x:0,y:0,field:-1,shape:-1,listTop:0,showRanks:false,query:''});$('atlasQuery').value='';filter()};
  $('atlasLocal').onclick=()=>{
   v.x=sx;v.y=sy;v.zoom=1;paint();
   const span=Math.max(1,...nearest.map(([id])=>Math.hypot(atlasData[id][0]-sx,atlasData[id][1]-sy)));
@@ -150,7 +199,7 @@ function buildAtlas(){
   tip.style.top=Math.max(0,Math.min(h-tip.offsetHeight-5,e.offsetY+16))+'px';
  };
  canvas.onpointerup=e=>{
-  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6){const d=pick(e);if(d)focusPaper(d.id)}
+  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6){const d=pick(e);if(d){if(v.shape>=0){v.showRanks=false;const item=rows.querySelector('[data-item="'+d.id+'"]');if(item)v.listTop=Math.max(0,item.offsetTop-40)}focusPaper(d.id)}}
   drag=null
  };
  canvas.onpointercancel=()=>{drag=null};

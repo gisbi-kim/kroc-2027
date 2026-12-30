@@ -41,3 +41,14 @@
 .markerKeys [data-shape="2"] i{border-radius:0;transform:rotate(45deg);margin:0 2px}
 .atlasLegend i{border-radius:2px;width:13px;height:6px}
 @media(max-width:460px){.markerKeys{gap:4px;padding-inline:8px}.markerKeys button{padding:7px 6px;font-size:12px}}
+
+.browseHead{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 6px;background:#f0f6ff}
+.browseHint{font-size:13px;color:#536984;padding:0 16px 13px;background:#f0f6ff}
+#browseRows{position:relative;max-height:clamp(450px,74vh,820px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.browseItem[aria-current=true]{background:#e7f1ff;box-shadow:inset 4px 0 #155cd8}
+.browseItem small:first-child{margin:0 0 5px}.browseItem .readNear{margin-right:14px;padding:4px 0}
+.browseItem>span{min-width:24px;text-align:right}
+#clearBrowse,#backToList,#jumpList{color:#1459d6;font-size:13px;font-weight:700;padding:6px}
+#backToList{margin:6px 12px}#jumpList{display:none}
+#atlasBrowse{scroll-margin-top:12px}
+@media(max-width:900px){#jumpList:not([hidden]){display:block;margin:0 8px 7px}#browseRows{max-height:72dvh}}
