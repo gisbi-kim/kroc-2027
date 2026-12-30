@@ -1,0 +1,25 @@
+# KRoC 2027 Explorer
+
+[프로그램](https://gisbi-kim.github.io/kroc-2027/) · [통계](https://gisbi-kim.github.io/kroc-2027/#view=stats) · [지도](https://gisbi-kim.github.io/kroc-2027/#view=site)
+
+한국로봇종합학술대회 비공식 탐색기. 2026년 12월 30일 [학회 프로그램](https://kros.org/Session/SessionView.asp?cNO=105) 기준 944편, 36개 세션. 초록 본문 401편을 포함합니다. 분야는 세션명을 바탕으로 묶었으며 공식 투고 분류나 채택률을 나타내지 않습니다.
+
+## 편집과 배포
+
+Python 3.10 이상에서 추가 패키지 없이 빌드할 수 있습니다.
+
+~~~sh
+git clone https://github.com/gisbi-kim/kroc-2027.git
+cd kroc-2027
+python build.py
+python -m http.server 8000 --directory docs
+~~~
+
+http://localhost:8000 에서 확인하세요. 편집 후 python build.py 를 다시 실행하고 소스와 docs/index.html을 함께 main에 푸시하면 GitHub Pages가 갱신됩니다.
+
+- src/index.html 에 화면과 동작, buildStats 함수에 분야별 세션 분류가 있습니다.
+- src/papers.json 에 프로그램 데이터, src/base.css 와 src/icons.js 에 공통 스타일과 아이콘이 있습니다.
+- assets/art 에 세션별 SVG, assets 에 방 사진과 도면, AI 조감도가 있습니다.
+- docs/index.html 은 오프라인에서도 열 수 있는 단일 파일입니다.
+
+[소노호텔앤리조트](https://mice.sonohotelsresorts.com/SCPPR.SCPPR000.dp/dmparse.dm?localCode=1&resortCode=1)의 행사장 사진·도면과 [단지 지도](https://www.sonohotelsresorts.com/complex_vp/guidemap)를 참고했습니다. 조감도 및 실내 모형은 위치 안내용으로 재구성했습니다. 논문과 사진 등 원자료의 권리는 원저작자에게 있습니다. Three.js 라이선스는 vendor/LICENSE에 있습니다.

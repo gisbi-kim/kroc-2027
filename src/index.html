@@ -1,0 +1,430 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KRoC 2027 · 논문과 세션</title><style>__CSS__
+.brand small{font:700 14px Arial;margin-left:9px;letter-spacing:-.05em}.bar button.active{font-weight:800}.agenda h3{margin-bottom:4px}.agenda time{color:var(--blue);font-weight:bold}.intro .hero img{object-fit:contain}.heading{scroll-margin-top:15px}.card{text-align:left;align-items:stretch;justify-content:flex-start;gap:0}.card h3{min-height:0}.card:hover{color:inherit}.meta{color:#667891}.meta span:last-child{color:var(--blue)}.tag{width:fit-content}.paper{display:grid;grid-template-columns:115px minmax(0,1fr) 135px 38px;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);align-items:start}.paper button{text-align:left;display:block}.paper .name{font-size:17px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}.paper p{font-size:14px;color:#55657c;margin-top:5px;overflow-wrap:anywhere}.paper .savebtn{padding:5px;color:#8291a8}.paper .mark{color:#e83860}.paper .sub{display:block;margin-top:4px}.paper .tag{margin-bottom:4px}.abs{white-space:pre-line;overflow-wrap:anywhere;word-break:normal;font-size:16px}.goBack{margin:4px 0 15px}.headrow{border-radius:14px;padding:17px 20px;background:#f1f6ff;margin:18px 0 0}.headrow h3{margin-top:4px}.headrow a{font-size:13px}.notice{color:#995300;font-size:13px;margin-top:5px}.toolbar select{min-width:0}.thumb img{display:block}.heading{margin-top:22px}.bar{overflow-x:auto;scrollbar-width:none}.stats b{overflow-wrap:anywhere}.card .pitch{margin-bottom:5px}.card .info{padding-bottom:9px}.intro .hero h1{word-break:keep-all}.agenda .due{font-family:inherit}.hero .goto{position:relative}.toolbar{max-width:100%}.tabs{flex-wrap:wrap}.paper .expand{font-size:12px;color:var(--blue);margin-top:6px}.paper .who{overflow-wrap:anywhere}.top .search button{padding:5px}.thumb{background:linear-gradient(135deg,#edf5ff,#d8e7fa)}.headrow{scroll-margin-top:10px}.stats b{font-size:16px}.headrow button{font-weight:700}.paper .name:hover{text-decoration:underline}.foot a{text-decoration:underline}#up{position:fixed;bottom:18px;right:16px;box-shadow:0 2px 12px #15387921}dialog{width:min(820px,94vw)}.bar button{flex-shrink:0}
+@media(max-width:680px){.brand small{display:none}.hero .main{max-width:65%}.hero p{white-space:normal!important}.actions{gap:12px}.paper{grid-template-columns:1fr auto 30px;gap:7px;font-size:13px}.paper .body{grid-area:2/1/3/4}.paper .name{font-size:15px}.paper .sub{display:inline;margin:0 5px}.tabs{gap:4px}.tabs button{padding:8px}.stats b{font-size:13px}.toolbar select{max-width:32%}.toolbar{flex-wrap:nowrap}.paper .who{max-width:145px}.agenda time{font-size:12px}.headrow{padding:12px}.intro .hero h1{font-size:20px}.hero img{opacity:.93}.hero .main{text-shadow:0 1px 3px #143a8c}.heading{gap:10px}.headrow .between{flex-wrap:wrap}.bar{gap:18px}.thumb img{object-fit:contain}.agenda .row{margin:2px 0}}
+@media print{nav,header,.intro,.toolbar,.tabs,#up,.savebtn,.goBack,.expand,.foot{display:none!important}.paper{break-inside:avoid}.headrow{break-after:avoid}}
+@media(max-width:680px){.toolbar{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:5px}.toolbar select{max-width:100%;width:100%;padding:8px 2px}.toolbar .tool{padding:7px 5px}.bar{flex-wrap:wrap;gap:4px 16px}.bar button{padding:5px 0}}@media(max-width:480px){.toolbar{grid-template-columns:1fr 1fr auto auto}.toolbar #session{grid-row:2;grid-column:1/-1}.toolbar select{padding:7px}} .intro .hero img{width:54%;right:0;bottom:0}.thumb img{object-fit:cover}.hero .main{position:relative}.hero h1{font-weight:850}.card .thumb{aspect-ratio:5/3}@media(max-width:680px){.intro .hero img{width:48%;height:72%;bottom:16%;right:-1%}.intro .hero h1{font-size:clamp(16px,4.8vw,22px)}.hero .main{max-width:58%}.hero .eyebrow{flex-wrap:wrap}.hero .main p{font-size:11px}} .clockhead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px;gap:10px;flex-wrap:wrap}.clockhead h2{font-size:22px}.legend{display:flex;gap:14px;align-items:center;color:#43546d;font-size:13px;font-weight:650}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.dayrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dayrow button{border-radius:13px;justify-content:flex-start;text-align:left;padding:14px 18px;gap:14px;background:#f3f6fb;border:1px solid #e3e9f3;color:#354764}.dayrow button[aria-pressed=true]{background:var(--dc);color:white;border-color:var(--dc);box-shadow:0 4px 11px #1235681a}.dayrow b{font-size:20px;letter-spacing:-.05em}.dayrow strong{background:white;color:var(--dc);padding:5px 10px;border-radius:9px;font-size:17px}.dayrow small{margin-left:auto;font-size:13px}.matrix{display:grid;border:1px solid #dce4ef;border-top:3px solid var(--dc);border-radius:12px;overflow:hidden;background:#fbfcfe}.roomlabel,.hourlabel{background:#eef3fa;font-size:14px;font-weight:750;text-align:center;display:grid;place-content:center;border-right:1px solid #fff}.hourlabel{font:700 13px Arial;letter-spacing:0;color:#435473;background:#f5f8fd;border-top:1px solid #dfe5ef;align-content:start;padding-top:5px}.block{border-left:1px solid #e2e8f0;border-top:1px solid #dce4ee}.slot{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;gap:4px;border-radius:8px;border-left:4px solid var(--accent);padding:7px 9px;background:var(--tint);color:#142749;margin:3px;min-width:0;line-height:1.25;position:relative;--accent:#1d62d7;--tint:#e4efff;overflow-wrap:anywhere}.slot.poster{--accent:#028369;--tint:#d8f6ee}.slot.best{--accent:#8045bb;--tint:#f1e7ff}.slot:hover,.slot:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);z-index:2;color:var(--accent)}.slot .tim{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;color:var(--accent);font-weight:bold;font-variant-numeric:tabular-nums}.slot .tim b{font:800 13px Arial}.slot .topic{font-size:14px;font-weight:750;line-height:1.32;letter-spacing:-.045em}.slot .venue{font-size:12px;color:#4a6079}.gaptext{align-self:center;text-align:center;font-size:12px;color:#70829b;background:#f0f3f8;padding:5px}.ttnote{margin:10px 0 20px;font-size:13px;color:#60708a}.ttnote b{color:#955117}.quick{display:flex;gap:7px}.quick button{padding:7px 11px;background:#f4f7fb;border-radius:8px;font-size:13px;font-weight:bold}.quick button[aria-pressed=true]{background:#152d53;color:white}.agendaMode{display:grid;gap:5px}.agroup{display:grid;grid-template-columns:77px 1fr;border-top:1px solid #e1e6ef;padding-top:5px}.agroup>strong{color:var(--dc);font:800 17px Arial;padding-top:9px}.agendaMode .slot{width:100%;margin:0 0 5px;padding:11px 14px}.agendaMode .tim{justify-content:flex-start;gap:12px}.agendaMode .topic{font-size:15px}.agendaMode .venue{font-weight:600}.clocktop{display:flex;align-items:center;gap:12px;margin:14px 0}.clocktop .legend{margin-right:auto}.clocktop small{color:#64748b}.ttBanner{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;margin:16px 0;background:linear-gradient(107deg,#102d77,#1955d7 63%,#498cff);color:#fff;padding:15px 24px;border-radius:15px}.ttBanner h1{font-size:23px;margin:0}.ttBanner p{color:#d8e9ff;font-size:13px}.ttBanner img{height:128px;position:absolute;right:3%;top:-7px;z-index:-1}.ttBanner .quick{margin-right:200px}.ttBanner button{color:#21447d}.ttBanner:after{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#ffffff15 1px,transparent 1px),linear-gradient(90deg,#ffffff15 1px,transparent 1px);background-size:30px 30px;transform:skewX(-30deg)}.dateBreak{grid-column:1/-1;border-left:5px solid var(--dc);font-weight:800;font-size:20px;background:#f4f7fc;padding:10px 15px;border-radius:7px;margin:14px 0 3px}.grid .dateBreak{margin:0 0 -10px}.dateBreak small{font-size:13px;color:#536783;margin-left:12px}.bar button[data-mode=home]{font-weight:850}.dayrow button:hover{border-color:var(--dc)}.roomlabel:first-child{color:var(--dc)}
+@media(max-width:1100px){.slot{padding:6px}.slot .topic{font-size:13px}.slot .tim{font-size:11px}.dayrow button{gap:8px;padding:10px}.dayrow small{font-size:12px}.ttBanner .quick{display:none}}
+@media(max-width:900px){.dayrow b{font-size:17px}.dayrow small{display:block;margin:0;font-size:11px}.dayrow button{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.dayrow strong{font-size:15px;padding:3px 7px}.clocktop{flex-wrap:wrap}.clocktop small{display:none}.ttBanner img{right:0;height:94px;top:0}.ttBanner{padding:12px 14px}.ttBanner h1{font-size:19px}.ttBanner p{font-size:12px}.dayrow{gap:6px}.clockhead{margin:12px 0}.clockhead h2{font-size:19px}.legend{gap:9px;font-size:12px}.agroup{grid-template-columns:58px 1fr}.agroup>strong{font-size:15px}.clocktop .quick{display:none}.ttBanner h1{max-width:68%}.ttBanner p{max-width:70%}.agendaMode .slot{padding:9px}.ttBanner img{width:34%;object-fit:contain}.dayrow button{padding:9px}.dayrow small{word-break:normal}.dayrow b{font-size:16px}}
+@media print{.matrix{print-color-adjust:exact}.ttBanner,.clocktop .quick{display:none}.slot{break-inside:avoid}}.dayrow{position:sticky;top:0;z-index:6;background:white;padding:6px 0}.matrix{overflow:visible}.roomlabel{position:sticky;top:77px;z-index:4;box-shadow:0 1px 0 #cdd9e9}.ttBanner img{height:100%;top:0;right:4%}.matrix .slot{scroll-margin-top:128px}.agendaMode .agroup{scroll-margin-top:108px}@media(max-width:1100px){.roomlabel{top:69px}}@media(max-width:900px){.ttBanner img{right:1%}.dayrow{top:-1px}}@media print{.dayrow,.roomlabel{position:static}} a.slot{display:flex;cursor:pointer}a.card,a.name{color:inherit}a.name{display:block}.actions{gap:14px}.dhead .tool{margin-left:auto;margin-right:12px;padding:4px 9px}.dhead b{font-size:14px}@media(max-width:680px){.actions{gap:8px}.actions [data-copy] svg{display:none}.actions{font-size:11px}} #venues{margin:22px auto 0}.mapTitle,.mapButtons,.levels,.miniRooms,.mapTools,.mapRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.mapTitle,.mapRow{justify-content:space-between}.mapTitle h1{font-size:25px;margin:0}.levels{margin:14px 0}.levels button,.miniRooms button{padding:9px 15px;border-radius:9px;font-size:14px;font-weight:700;background:#eef3fa;color:#354968}.levels button.on{background:#1756e8;color:white}.miniRooms button.on{background:#0a334c;color:#62ffdf}.mapColumns{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(265px,1fr);gap:18px;margin-top:13px}.scene{background:radial-gradient(ellipse at 50% 40%,#1c3860,#081932 78%);border-radius:19px;overflow:hidden;position:relative;color:#d1e6ff;align-self:start}.scene svg{width:100%;height:auto;display:block;stroke:none;touch-action:pan-y;user-select:none}.mapTools{padding:15px 16px 0;justify-content:space-between}.mapTools button{color:#def0ff;padding:6px 10px;border:1px solid #456184;border-radius:8px;font-size:13px;font-weight:650}.mapTools button:hover{background:#214975}.mapTools strong{color:#72ffe0;font-size:14px}.mapCaption{padding:0 18px 15px;color:#a5bdd9;font-size:12px}.scene [data-zone]{cursor:pointer}.scene [data-zone]:hover polygon,.scene [data-zone]:focus polygon{stroke:white;stroke-width:3}.mapAside{border:1px solid #d9e1ed;border-radius:17px;padding:19px;align-self:start}.mapAside h2{margin:5px 0}.mapAside p{font-size:14px;color:#526783}.mapAside h3{font-size:16px;margin:17px 0 4px}.scheduleLinks{max-height:310px;overflow:auto}.scheduleLinks a{display:block;border-top:1px solid #e5eaf1;padding:10px 2px;font-weight:700;color:#203856;font-size:14px}.scheduleLinks a:hover{color:var(--blue)}.scheduleLinks small{display:block;color:#1455cb;font-size:12px;margin-bottom:2px}.roomTap,.roomTap:hover{color:#1456d9;text-decoration:underline;text-underline-offset:3px;font-weight:700}.roomlabel.roomTap{display:grid;gap:0}.roomlabel.roomTap:hover{background:#d6e6ff}.mapSources{margin:14px 0;font-size:13px;color:#56677d}.mapSources a{display:inline-block;margin-right:10px}.mapAside .btn{margin-top:12px}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.directory section{border-radius:12px;background:#f2f6fc;padding:15px}.directory a{display:block;margin:7px 0;font-weight:650}.directory h3{font-size:16px}.quietLab{font-size:13px;color:#576983;margin-left:12px}.mapAside .zoneNote{padding:10px 12px;background:#fff5dd;color:#774705;font-size:13px;border-radius:8px;margin-top:12px}.mapToolLink{font-size:13px;color:#1456d9}.headrow .roomTap{display:inline}.mapAside .tag{white-space:normal}#venues .miniRooms button{padding:7px 12px}.scene svg text{font-family:Pretendard,'Malgun Gothic',Arial,sans-serif;letter-spacing:-.03em}.mapAside .row{flex-wrap:wrap}.mapAside a.btn{font-size:13px}
+@media(max-width:900px){.mapColumns{grid-template-columns:1fr}.mapAside{padding:14px}.mapTools{padding:10px 10px 0;gap:6px}.mapTools strong{font-size:12px}.mapTools button{padding:5px 8px;font-size:12px}.miniRooms,.levels{gap:5px}.levels button,#venues .miniRooms button{font-size:12px;padding:7px 9px}.mapCaption{padding:0 12px 10px;font-size:11px}.mapTitle h1{font-size:21px}.mapAside h2{font-size:21px}.mapColumns{gap:10px}.mapButtons{gap:4px}.mapTitle .sub{font-size:11px}.scene{border-radius:13px}.mapAside p{font-size:13px}.roomTap{font-size:13px}.mapRow{gap:6px}}.scene{background:radial-gradient(ellipse at center,#344961,#101c2d 85%)}#model{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;isolation:isolate}#model canvas,.photoView,.campus img{width:100%;display:block}.campus{position:relative}.campus img{pointer-events:none}.pin,.landmark,.hallpin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:white;background:#091b31ec;box-shadow:0 4px 14px #0005;font-size:14px;border:1px solid #ffffff64;padding:7px 11px;border-radius:9px;font-weight:700;line-height:1.35}.pin{transform:translate(-50%,-145%);color:#6cffe4;border-color:#6cffe4;font-size:clamp(12px,1.3vw,18px)}.pin:after,.pin:before{content:'';position:absolute;left:50%;top:100%;height:45%;width:2px;background:#6cffe4}.pin:after{top:145%;width:10px;height:10px;margin:-5px;background:#fff;border-radius:50%;box-shadow:0 0 0 6px #00ffcf88,0 0 14px 5px cyan}.landmark{font-size:12px;background:#18233399;border:none;pointer-events:none}.pin:hover,.hallpin:hover,.hallpin.sel{background:#65ffe2;color:#082236;box-shadow:0 0 18px #11edcf99;z-index:4}.hallpin{font-size:clamp(11px,1vw,14px);padding:4px 7px}.hallpin.minor{font-size:11px;pointer-events:none;background:#444a56cc;font-weight:500}.mapCaption{padding:12px 15px;line-height:1.6}.mapTools{padding:12px}.miniPhoto{display:block;position:relative;border-radius:10px;overflow:hidden;width:100%;margin:10px 0}.miniPhoto img{width:100%;display:block}.miniPhoto span{position:absolute;bottom:7px;right:7px;background:#091b31dc;color:white;padding:5px 10px;border-radius:6px;font-size:12px}.mapButtons button.active{color:#062431;background:#68ffe2}.mapSources a{color:#1257c5}.floorplan{position:relative;background:#f6f6f6}.floorplan img{width:100%;display:block}.hit{position:absolute;background:#197cca11;border:2px solid #197cca55}.hit.sel,.hit:hover{background:#06efbe44;border:3px solid #00ad94;box-shadow:0 0 12px #00ffdc,inset 0 0 10px #00ffdc}.scene .planWrap{background:#f6f6f6;overflow:hidden;position:relative}.mapAside .scheduleLinks{max-height:215px}.scene .mapButtons{gap:4px}.campus svg{position:absolute;inset:0}.campus polygon{fill:transparent;cursor:pointer}.campus polygon:hover{fill:#00ffd633;stroke:#59ffde;stroke-width:2}.mapTools button{background:transparent}@media(max-width:650px){.landmark{font-size:10px;padding:3px 4px}.pin{padding:5px 7px}.hallpin{font-size:10px;padding:3px 4px}.hallpin.minor{font-size:9px}.mapTools button{padding:5px 7px}.mapTools strong{display:none}.scene .mapTools{justify-content:center}.mapCaption{font-size:11px}}@media(max-width:520px){.scene .mapButtons{width:100%;justify-content:center}.scene .mapButtons button{font-size:11px;padding:6px 5px}.mapTools{padding:9px 2px}}
+#venues .miniRooms button,#venues .levels button{font-size:16px;min-height:46px;padding:10px 17px}
+.mapColumns:has(.mapTools){grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr)}
+.mapTools .mapButtons{gap:6px}
+.scene .mapTools button{font-size:16px;min-height:44px;min-width:44px;padding:8px 13px}
+.scene .mapTools strong{font-size:17px}
+.mapAside .miniPhoto{margin:15px 0;border-radius:13px}
+.mapAside .miniPhoto span{font-size:16px;padding:9px 14px;right:12px;bottom:12px}
+.mapAside:has(.miniPhoto) h2{font-size:28px}
+.mapAside:has(.miniPhoto) p,.mapAside .scheduleLinks a,.mapAside a.btn{font-size:16px}
+.mapAside .scheduleLinks small{font-size:14px}
+.mapAside:has(.miniPhoto) h3{font-size:19px}
+.mapColumns:has(.photoView){grid-template-columns:1fr}
+.photoView{max-height:78vh;object-fit:contain;background:#0b1524}
+.mapColumns:has(.photoView) .mapAside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 24px;align-items:start;justify-items:start}
+.mapColumns:has(.photoView) .mapAside>*{grid-column:1}
+.mapColumns:has(.photoView) .mapAside h3{grid-column:2;grid-row:1;margin:0}
+.mapColumns:has(.photoView) .scheduleLinks{grid-column:2;grid-row:2/5;width:100%;max-height:320px}
+@media(max-width:1000px){.mapColumns:has(.mapTools){grid-template-columns:1fr}.mapColumns:has(.photoView) .mapAside{display:block}.mapTools .mapButtons{justify-content:center}}
+@media(max-width:660px){.scene .mapTools{padding:10px;justify-content:center}.scene .mapTools strong{display:none}.scene .mapTools .mapButtons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:6px}.scene .mapTools button{min-width:0;padding:7px 2px;font-size:16px}.scene .mapTools button[data-display],.scene .mapTools button#center{grid-column:span 2}.scene .mapTools button[data-display]{font-size:clamp(13px,4vw,16px)}#venues .miniRooms button,#venues .levels button{font-size:15px;min-height:44px;padding:9px 12px}.mapAside .miniPhoto{width:calc(100% + 18px);margin-left:-9px}.mapAside .miniPhoto span{font-size:15px}}
+#venues .scene{scroll-margin-top:70px}.statsPage{color:#162846;padding-bottom:36px}.statsPage h1{margin:14px 0 0;font-size:29px}.statsPage p,.statsPage small{color:#536783;line-height:1.65;font-size:14px;display:block;margin:5px 0 12px}.stTiles,.stBody{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0}.stTiles a,.stBody section{padding:22px;background:white;border:1px solid #d9e2ef;border-radius:16px}.stTiles a{background:#f1f6ff;font-weight:700}.stTiles strong{font-size:clamp(24px,2.4vw,35px);display:block;margin:8px 0;color:#1253d6}.stTiles small{margin:0}.stTiles a:first-child,.stTiles a:hover{background:#1455cb;color:white}.stTiles a:is(:hover,:first-child) *{color:white}.stBody{grid-template-columns:1.5fr 1fr;align-items:start}.stBody h2{font-size:20px;margin:0 0 12px}.stBody aside section{margin-bottom:14px}.stKey{color:#195ddd;text-align:right;font-size:14px}.stKey span{color:#007b73}.stField summary,.stLink{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid #e7edf6;padding:14px 0;font-weight:650;font-size:15px}.stField summary{display:grid;grid-template-columns:1fr auto}.stField summary span:before{content:'＋ ';color:#1253d6}.stField[open] summary span:before{content:'− '}.stBar{grid-column:1/-1;background:#edf2f9;display:flex;border-radius:6px;height:10px;overflow:hidden}.stBar i{background:#195ddd}.stBar i+i{background:#14b8a6}.stLink b{white-space:nowrap;color:#1455cb}.stLink:hover,.stField summary:hover{color:#1455cb}.stLink small{margin:2px 0}.stField .stLink{padding:10px;background:#f6faff}
+@media(max-width:900px){.stTiles{grid-template-columns:repeat(2,1fr);gap:8px}.stTiles a:first-child{grid-column:1/-1}.stTiles a,.stBody section{padding:14px}.stBody{grid-template-columns:1fr}.stField summary,.stLink{font-size:14px}.stTiles small{font-size:12px}}
+</style>
+<header class="wrap top"><button class="brand" onclick="home()"><svg viewBox="0 0 36 36" style="stroke:none"><rect x="1" y="1" width="34" height="34" rx="10" fill="#1657ee"/><path d="M9 17h18v9H9zM18 17v-6" fill="none" stroke="white" stroke-width="2.3"/><circle cx="18" cy="9" r="3" fill="#ffd151"/><path d="M14 21v2m8-2v2" stroke="white" stroke-width="2"/></svg>KRoC<b>2027</b><small>논문 탐색</small></button>
+<label class="search"><span data-i="search"></span><input id="q" aria-label="논문 검색" placeholder="제목, 저자, 키워드, 초록 검색" type="search"></label>
+<div class="actions"><button data-copy title="현재 화면 주소 복사"><span data-i="go"></span>주소 복사</button><button id="star"><span data-i="heart"></span> 관심 <strong id="saved">0</strong></button><button id="csv"><span data-i="down"></span> CSV</button></div></header>
+<nav><div class="wrap bar"><button data-mode="home">시간표</button><button data-mode="cards">전체 세션</button><button data-mode="all">전체 논문</button><button data-mode="구두">구두발표</button><button data-mode="포스터">포스터발표</button><button data-mode="우수">우수논문 후보</button><button data-mode="stats">통계</button><button data-mode="site">사이트맵</button><button data-mode="map">3D 실내 지도</button><small>2026.12.30 기준　·　<a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">학회 시간표 ↗</a></small></div></nav>
+<main class="wrap"><section id="venues" hidden></section><section id="timetable"></section><section class="intro" id="intro"><div class="hero" id="hero"></div><div class="agenda" id="agenda"></div></section>
+<div class="row between heading" id="heading"><h2 id="count"></h2><div class="toolbar"><select id="kind" aria-label="유형"><option value="">전체 유형</option><option>구두</option><option>포스터</option></select><select id="room" aria-label="장소"><option value="">전체 장소</option></select><select id="session" aria-label="세션"><option value="">전체 세션</option></select><button class="tool" id="clear">초기화</button><button class="tool" id="layout"></button></div></div>
+<div class="tabs"><button data-day="">전체 일정</button><button data-day="15">2.15 월</button><button data-day="16">2.16 화</button><button data-day="17">2.17 수</button></div>
+<p class="note">학회 초록 링크 944개 · 파일에 포함된 초록과 키워드 401편 · 초록 검색은 포함된 본문에만 적용됩니다.</p><div id="list"></div>
+<footer class="foot"><b>KRoC 2027　·　제22회 한국로봇종합학술대회</b><p class="note">한국로봇학회 <a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">시간표</a> 및 공개 초록 기준입니다. 전체 일정은 한국 시간이며 포스터는 세션 공통 시간을 따릅니다. 종료 시각이 다른 세션은 두 값을 모두 표시했습니다. 별도 행사인 KROS RED Awards는 제외했습니다. 관심 목록은 브라우저에 저장됩니다.</p><p>화면 구성 참고 · <a href="https://gisbi-kim.github.io/spatial-ai-2027/">Spatial AI 2027</a>　/　삽화는 세션명과 발표 주제에 맞춰 제작했습니다.</p><a class="quietLab" href="#view=aprl">APRL 논문 모아보기 ↗</a></footer></main>
+<button id="up" class="btn" hidden onclick="scrollTo(0,0)">↑ 맨 위</button>
+<dialog id="detail"><div class="dhead"><b id="number"></b><button data-copy class="tool">주소 복사</button><button aria-label="닫기" onclick="closePaper()" data-i="x"></button></div><div class="dlg" id="body"></div></dialog>
+<script>__THREE__</script><script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),arts=__ART__,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+__IC__
+const key='kroc2027-starred',saved=new Set(),lab=new Set(['TP1-32','TP1-64','TP2-57','TP4-31','TP4-72']),groups=new Map(),papers=new Map();
+try{JSON.parse(localStorage.getItem(key)||'[]').forEach(x=>saved.add(x))}catch{}
+
+let day='',mode='home',grid=true,shown=[],slide=0;
+const when=x=>'2.'+x.day.slice(-2)+' ('+['월','화','수'][Number(x.day.slice(-2))-15]+')',time=x=>x.kind==='포스터'?x.slot:x.time+'–'+x.end;
+for(const x of data){x.index=[x.id,x.name,x.kind,x.day,x.time,x.room,x.title,x.who,x.authors,x.kw,x.abs,x.num].join(' ').toLowerCase();if(!groups.has(x.s))groups.set(x.s,[]);groups.get(x.s).push(x);papers.set(x.id,x)}
+const codes=[...groups.keys()];
+for(const r of new Set(data.map(x=>x.room)))$('room').add(new Option(r,r));
+for(const [s,[x]] of groups)$('session').add(new Option(s+' · '+x.name,s));
+const slides=[['hero','제22회 한국로봇종합학술대회','로봇 연구 944편을<br>한눈에 살펴보세요','구두 182편　·　포스터 762편','전체 논문 보기','all'],['award','우수논문 후보','하드웨어부터<br>인공지능까지','2월 16일　·　16편','후보 논문 보기','우수'],['aprl','비발디파크','발표장 위치를<br>미리 확인하세요','소노캄 2층 · 소노벨 타워 C 1층','실내 지도 보기','map']];
+function hero(v=0){slide=(slide+v+3)%3;let [img,k,t,p,b,m]=slides[slide];$('hero').innerHTML='<img alt="" src="'+arts[img]+'"><div class="main"><div class="eyebrow"><b>홍천</b>'+k+'</div><h1>'+t+'</h1><p>'+p+'</p><button class="goto" data-mode="'+m+'">'+b+ic('arrow')+'</button></div><div class="switch"><button aria-label="이전" onclick="navigate(()=>slide=(slide+2)%3,{keep:true})">'+ic('left')+'</button>'+(slide+1)+' / 3<button aria-label="다음" onclick="navigate(()=>slide=(slide+1)%3,{keep:true})">'+ic('right')+'</button></div>'}
+hero()
+$('agenda').innerHTML='<div class="row between"><h3>'+ic('clock')+' 날짜별 일정</h3><span class="sub">2027년 2월</span></div>'+['15','16','17'].map((d,i)=>{let a=data.filter(x=>x.day.endsWith(d));return '<button data-date="'+d+'"><span class="due '+(i?'later':'')+'">'+d+'일 '+['월','화','수'][i]+'</span>'+new Set(a.map(x=>x.s)).size+'개 세션<time>'+a.length+'편　›</time></button>'}).join('')+'<button data-mode="우수"><span class="due later">추천</span>우수논문 후보<time>16편　›</time></button>';
+function warn(x){const last=groups.get(x.s).at(-1).end;return last>x.slot.slice(-5)?'<div class="notice">시간표 '+x.slot+' · '+(x.kind==='포스터'?'저자 검색상 종료 ':'마지막 발표 종료 ')+last+'</div>':''}
+function fav(x){return '<button data-save="'+x.id+'" aria-pressed="'+saved.has(x.id)+'" class="savebtn '+(saved.has(x.id)?'mark':'')+'" aria-label="'+x.id+' 관심 발표">'+ic('heart')+'</button>'}
+function show(id){let x=papers.get(id);$('number').textContent=x.id+'　·　'+x.kind+'발표';$('body').innerHTML='<h2>'+esc(x.title)+'</h2><p>'+esc(x.authors)+'</p>'+'<div class="stats"><div><small>발표자</small><b>'+esc(x.who)+'</b></div><div><small>'+when(x)+'</small><b>'+time(x)+'</b></div><div><small>발표장</small><b>'+mapBtn(x.room)+'</b></div></div><b class="accent">'+x.s+'　'+esc(x.name)+'</b>'+warn(x)+'<h3>초록</h3><p class="abs">'+esc(x.abs||'이 파일에는 초록 본문이 없습니다. 아래 ‘학회 초록’에서 확인하세요.')+'</p>'+(x.kw?'<div class="call"><strong>키워드</strong>'+esc(x.kw)+'</div>':'')+'<div class="links"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(x.source)+'">학회 초록 ↗</a><a class="btn" target="_blank" rel="noopener" href="'+esc(x.url)+'">세션 원문 ↗</a>'+fav(x)+'</div>';$('detail').showModal();$('detail').scrollTop=0}
+
+let tday='15',timeline=true;
+const color=d=>({'15':'#1557df','16':'#007b70','17':'#7545bc'})[d];
+const dow=d=>['월','화','수'][Number(d)-15]+'요일';
+const short={MC1:'비정형 환경 대응 로봇 메커니즘',MD1:'실환경 멀티로봇·에이전트 협업',ME1:'자율 제조 로봇·AI 융합',MA3:'첨단로봇 산학프로젝트',ME2:'AI 반도체와 로봇 시각센서',TA1:'우수논문 후보 · 하드웨어 및 메커니즘',TA2:'우수논문 후보 · 소프트웨어 및 인공지능',TP4:'멀티로봇·필드·항공우주',WB1:'휴머노이드 전신 제어와 인간 협업',WD1:'로봇 조작 VLA와 정책 학습',WD2:'로봇손과 시각·촉각 파지',WF2:'시각장애인 안내 로봇',WD3:'양팔 제어와 물체 조작',MP2:'센서·액츄에이터 및 소프트로봇'};
+const allSessions=[...groups.values()].map(a=>a[0]);
+const minOf=t=>Number(t.slice(0,2))*60+Number(t.slice(-2));
+const days=['15','16','17'];
+const start=x=>minOf(x.slot.slice(0,5)),end=x=>minOf(x.slot.slice(-5));
+const at=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const narrow=matchMedia('(max-width:900px)');
+function schedule(){
+const d=tday,rows=allSessions.filter(x=>x.day.endsWith(d)),rooms=['루비I','루비II','사파이어I','사파이어II','라일락I','라일락II','다이아몬드'].filter(r=>rows.some(x=>x.room===r)),matrix=timeline&&!narrow.matches;
+const marks=[...new Set(rows.flatMap(x=>[start(x),end(x)]))].sort((a,b)=>a-b);
+const cols=rooms.length+1;
+function slot(x,pos=''){
+let label=x.s+' '+x.slot+' '+x.room+' '+x.name,cat=x.kind==='포스터'?'poster':x.name.includes('우수논문후보')?'best':'';
+return '<a href="#session='+x.s+'" class="slot '+cat+'" data-code="'+x.s+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" style="'+pos+'"><span class="tim"><b>'+x.s+'</b> '+x.slot.replace('~','–')+'</span><span class="topic">'+esc(matrix?(short[x.s]||x.name):x.name)+'</span><span class="venue">'+(matrix?'':'<span class="roomTap" data-venue="'+placeId(x.room)+'">'+roomName(x.room)+' ↗</span> · '+x.kind+' · ')+groups.get(x.s).length+'편'+'</span></a>'}
+let body='';
+if(matrix){
+let sizes=[],inside='',head='<div class="roomlabel">'+dow(d)+'</div>'+rooms.map(r=>'<button class="roomlabel roomTap" data-venue="'+placeId(r)+'">'+roomName(r)+' ↗</button>').join('');
+for(let i=0;i<marks.length-1;i++){
+let m=marks[i],diff=marks[i+1]-m,active=rows.some(x=>start(x)<=m&&end(x)>m),j=i+2;
+sizes.push((active?Math.max(51,Math.round(diff*1.65)):32)+'px');
+inside+='<div class="hourlabel" style="grid-row:'+j+';grid-column:1">'+at(m)+'</div>';
+if(!active)inside+='<div class="gaptext" style="grid-column:2/-1;grid-row:'+j+'">'+at(m)+' – '+at(marks[i+1])+'　발표 없음</div>';
+else inside+=rooms.map((r,k)=>'<div class="block" style="grid-column:'+(k+2)+';grid-row:'+j+'"></div>').join('');
+}
+body='<div class="matrix" style="grid-template-columns:70px repeat('+rooms.length+',minmax(0,1fr));grid-template-rows:36px '+sizes.join(' ')+' 26px">'+head+inside+rows.map(x=>slot(x,'grid-row:'+(marks.indexOf(start(x))+2)+'/'+(marks.indexOf(end(x))+2)+';grid-column:'+(rooms.indexOf(x.room)+2))).join('')+'<div class="hourlabel" style="grid-column:1;grid-row:'+(marks.length+1)+'">'+at(marks.at(-1))+'</div></div>';
+}else body='<div class="agendaMode">'+marks.filter(m=>rows.some(x=>start(x)===m)).map(m=>'<div class="agroup"><strong>'+at(m)+'</strong><div>'+rows.filter(x=>start(x)===m).map(x=>slot(x)).join('')+'</div></div>').join('')+'</div>';
+$('timetable').style.setProperty('--dc',color(d));
+$('timetable').innerHTML='<div class="ttBanner"><div><h1>제22회 한국로봇종합학술대회</h1><p>2027. 2. 15 – 17　·　홍천　·　36개 세션 944편</p></div><img alt="" src="'+arts.hero+'"><div class="quick"><button data-mode="cards">그림으로 보기 ↗</button><button data-mode="all">전체 논문 보기 ↗</button></div></div><div class="clockhead"><h2>요일별 시간표</h2><span class="sub">한국 시간 · 세션을 누르면 발표 목록이 열립니다</span></div><div class="dayrow">'+days.map(v=>'<button data-week="'+v+'" aria-pressed="'+(v===d)+'" style="--dc:'+color(v)+'"><strong>'+dow(v)+'</strong><b>2월 '+v+'일</b><small>'+allSessions.filter(x=>x.day.endsWith(v)).length+'개 세션 · '+data.filter(x=>x.day.endsWith(v)).length+'편</small></button>').join('')+'</div><div class="clocktop"><div class="legend"><span><i style="background:#1d62d7"></i>구두</span><span><i style="background:#028369"></i>포스터</span><span><i style="background:#8045bb"></i>우수논문 후보</span></div><small>학회 시간표 기준 · 방 이름을 누르면 지도 열기</small><div class="quick"><button data-view="matrix" aria-pressed="'+matrix+'">장소별</button><button data-view="time" aria-pressed="'+!matrix+'">시간순</button></div></div>'+body+'<div class="ttnote"><b>종료 시각 확인</b>　포스터는 저자 검색 결과보다 30분 짧게 표시된 학회 시간표를 따랐습니다. '+(d==='17'?'WB1·WD2·WD3의 마지막 구두 발표는 각각 10:48, 15:30, 17:30에 끝나는 것으로 별도 표기돼 있습니다.':'')+'</div>';
+}
+narrow.addEventListener('change',()=>{if(!$('timetable').hidden)schedule();if(!$('venues').hidden)paint()});
+function buildStats(){
+ const fields=[
+ ['AI·학습·로봇 인지','MP4 MP5 TP3 TD2 WD1'],
+ ['SLAM·자율 시스템·컴퓨터 비전','TP1 TP2 WC1 ME2'],
+ ['제어·인간 로봇 상호작용·조작','MP3 TD1 TC2 WD2 WD3'],
+ ['메커니즘·설계·휴머노이드','MP1 MC1 MC2 WB1 WB2'],
+ ['센서·액추에이터·소프트로봇','MP2 MD3 TB1'],
+ ['멀티로봇·필드·항공우주·해양','TP4 MD1 MC3 TC1 WE2 WE3'],
+ ['의료·착용형·보조 로봇','MB2 MB3 WF2'],
+ ['제조·산학 프로젝트','ME1 MA3'],
+ ['학부생 논문','WP1'],['우수논문 후보','TA1 TA2']
+ ].map(([name,s])=>{let codes=s.split(' '),items=codes.flatMap(code=>groups.get(code));return {name,codes,items,n:items.length}}).sort((a,b)=>b.n-a.n);
+ const total=data.length,oral=data.filter(t=>t.kind==='구두'),poster=data.filter(t=>t.kind==='포스터'),aw=data.filter(t=>['TA1','TA2'].includes(t.s));
+ const pct=n=>(100*n/total).toFixed(1)+'%',ns=a=>new Set(a.map(t=>t.s)).size;
+ const tile=(label,num,sub,view)=>'<a href="#view='+view+'"><span>'+label+'</span><strong>'+num+'</strong><small>'+sub+' ↗</small></a>';
+ const line=(s)=>'<a class="stLink" href="#session='+s+'" data-code="'+s+'"><span>'+s+'　'+esc(groups.get(s)[0].name)+'</span><b>'+groups.get(s).length+'편</b></a>';
+ const bars=fields.map(({name,codes,n,items},i)=>{
+ let o=items.filter(t=>t.kind==='구두').length;
+ return '<details class="stField"><summary><span>'+name+'</span><b>'+n+'편　'+pct(n)+'</b><div class="stBar"><i style="width:'+100*o/fields[0].n+'%"></i><i style="width:'+100*(n-o)/fields[0].n+'%"></i></div></summary><p>'+codes.length+'개 세션 · 구두 '+o+'편 · 포스터 '+(n-o)+'편</p>'+codes.map(line).join('')+'</details>'
+ }).join('');
+ const daily=days.map(d=>{let a=data.filter(t=>t.day.endsWith(d)),o=a.filter(t=>t.kind==='구두').length;return '<a class="stLink" href="#view=schedule&date=2027-02-'+d+'"><span>2월 '+d+'일 '+dow(d)+' · '+ns(a)+'세션<small>구두 '+o+'　포스터 '+(a.length-o)+'</small></span><b>'+a.length+'편 ↗</b></a>'}).join('');
+ $('venues').innerHTML='<div class="statsPage"><h1>학술대회 통계</h1><p>2026. 12. 30. 공개 프로그램 기준 · 논문번호별 1편으로 집계했습니다.</p><div class="stTiles">'+tile('전체 논문',total+'편','프로그램 수록','papers')+tile('세션',ns(data)+'개',roomsList.length+'개 발표장','sessions')+tile('구두발표',oral.length+'편',ns(oral)+'개 세션 · '+pct(oral.length),'oral')+tile('포스터',poster.length+'편',ns(poster)+'개 세션 · '+pct(poster.length),'poster')+tile('우수논문 후보',aw.length+'편','구두발표에 포함','candidates')+'</div><div class="stBody"><section><h2>분야별 논문 수</h2><p>세션명 기준으로 한 번씩 분류했습니다. 학부생과 우수논문 후보는 별도 묶음입니다. 항목을 펼치면 세션별 논문을 볼 수 있습니다.</p><div class="stKey">● 구두　<span>● 포스터</span></div>'+bars+'</section><aside><section><h2>요일별 발표</h2>'+daily+'</section><section><h2>우수논문 후보</h2>'+line('TA1')+line('TA2')+'</section><section><h2>발표장별 논문 수</h2>'+roomsList.map(r=>'<a class="stLink" href="'+mapURL(r)+'"><span>'+roomName(r)+'</span><b>'+data.filter(t=>t.room===r).length+'편 ↗</b></a>').join('')+'</section></aside></div></div>'
+}
+
+function render(){
+let terms=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),html='',n=0;
+const mapOpen=mode==='stats'||mode==='map'||mode==='site';
+ $('venues').hidden=!mapOpen;
+ if(mapOpen){for(const e of document.querySelectorAll('#intro,#timetable,.heading,.tabs,main>.note,#list'))e.hidden=true;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('star').classList.remove('mark');$('saved').textContent=saved.size;
+ shown=mode==='map'?data.filter(t=>t.room===vroom):data;$('csv').disabled=false;$('csv').title='발표 CSV 다운로드';mode==='stats'?buildStats():buildMap();return}
+ const isTable=mode==='home'&&!terms.length&&!$('session').value&&grid&&!day&&!$('room').value&&!$('kind').value;
+$('timetable').hidden=!isTable;if(isTable)schedule();$('csv').title=isTable?dow(tday)+' 발표 CSV 다운로드':'검색 결과 CSV 다운로드';
+for(const el of document.querySelectorAll('.heading,.tabs,main>.note,#list'))el.hidden=isTable;
+let lastDay='';
+let cards=grid&&!terms.length&&!$('session').value;
+$('intro').hidden=mode!=='cards'||!!terms.length||!!day||!!$('room').value||!!$('kind').value||!!$('session').value||!grid;
+$('layout').innerHTML=(cards?ic('list')+' 목록':ic('grid')+' 세션');$('layout').disabled=!!terms.length||!!$('session').value;
+$('saved').textContent=saved.size;
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===(mode==='home'&&!isTable?'all':mode)));
+document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('on',b.dataset.day===day));
+$('star').classList.toggle('mark',mode==='star');shown=[];
+for(const [s,all] of groups){
+let x=all[0];
+if((isTable&&!x.day.endsWith(tday))||!x.day.endsWith(day)||['kind','room'].some(k=>$(k).value&&$(k).value!==x[k])||($('session').value&&$('session').value!==s)||mode==='우수'&&!x.name.includes('우수논문후보'))continue;
+const rows=all.filter(t=>(mode!=='lab'||lab.has(t.id))&&(mode!=='star'||saved.has(t.id))&&terms.every(a=>t.index.includes(a)));
+if(!rows.length)continue;n++;shown.push(...rows);
+if(lastDay!==x.day&&!$('session').value){lastDay=x.day;let d=x.day.slice(-2);html+='<div class="dateBreak" style="--dc:'+color(d)+'">2월 '+d+'일 '+dow(d)+'</div>'}
+const tag='<span class="tag '+(x.kind==='구두'?'plan':'live')+'">'+x.kind+'발표</span>',name=esc(x.name),room=esc(x.room);
+if(cards){
+html+='<a href="#session='+s+'" class="card" data-code="'+s+'"><div class="thumb"><img alt="" loading="lazy" src="'+arts[s]+'"><span class="rank">'+s+'</span><span class="heart">'+ic('arrow')+'</span></div><div class="info"><div class="row org">'+tag+when(x)+' · <span class="roomTap" data-venue="'+placeId(x.room)+'">'+roomName(x.room)+' ↗</span></div><h3>'+name+'</h3></div><div class="meta"><span>'+x.slot+'</span><span>논문 '+rows.length+'편　›</span></div></a>';continue}
+html+='<section><div class="headrow"><div class="row between"><div>'+tag+'　'+when(x)+'　'+x.slot+'　·　'+mapBtn(x.room)+'</div><a target="_blank" rel="noopener" href="'+esc(x.url)+'">학회 세션 ↗</a></div><h3>'+s+'　'+name+' <span class="count">'+rows.length+'편</span></h3>'+warn(x)+'</div>';
+for(const t of rows)html+='<article class="paper"><div><b class="accent">'+t.id+'</b><span class="sub">'+time(t)+'</span></div><div class="body"><a href="'+paperLink(t.id)+'" class="name" data-paper="'+t.id+'">'+esc(t.title)+'</a><p>'+esc(t.authors)+'</p>'+(t.abs?'<button class="expand" data-paper="'+t.id+'">초록 읽기　＋</button>':'<a class="expand" href="'+esc(t.source)+'" target="_blank" rel="noopener">학회 초록 ↗</a>')+'</div><div class="who"><span class="sub">발표자</span>'+esc(t.who)+'</div>'+fav(t)+'</article>';
+html+='</section>'}
+$('list').className=cards?'grid':'';
+$('list').innerHTML=html||'<div class="empty">'+(mode==='star'?'하트를 눌러 관심 발표를 저장하세요.':'검색 조건에 맞는 발표가 없습니다.')+'</div>';
+$('count').innerHTML=(terms.length?'검색 결과':mode==='star'?'관심 발표':mode==='lab'?'APRL 논문':mode==='우수'?'우수논문 후보':cards?'세션 둘러보기':'논문 목록')+'<span class="count">'+n+'개 세션 · '+shown.length+'편</span>';
+$('csv').disabled=!shown.length}
+const places={'다이아몬드':['diamond','소노캄 2층','중앙 통로에서 루비 Ⅰ 옆에 있는 가장 큰 발표장입니다. 포스터 발표 10개 세션이 열립니다.'],'루비I':['ruby1','소노캄 2층','다이아몬드와 엘리베이터 사이에 있는 발표장입니다.'],'루비II':['ruby2','소노캄 2층','중앙 통로 끝쪽에 있습니다. 사파이어 Ⅰ과 같은 쪽 통로에서 찾으세요.'],'사파이어I':['sapphire1','소노캄 2층','사파이어 두 방 중 루비 Ⅱ에 가까운 쪽입니다.'],'사파이어II':['sapphire2','소노캄 2층','사파이어 Ⅰ 바로 옆으로, 다이아몬드 쪽에 더 가깝습니다.'],'라일락I':['lilac1','소노벨 타워 C 1층','로즈 Ⅰ에서 라일락 Ⅱ를 지나면 복도 끝에 라일락 Ⅰ이 있습니다.'],'라일락II':['lilac2','소노벨 타워 C 1층','로즈 Ⅰ과 라일락 Ⅰ 사이에 있습니다.']};
+const roomsList=Object.keys(places),roomName=r=>r.replace(/(I+)$/,' $1'),placeId=r=>places[r]?.[0]||'',fromId=id=>roomsList.find(r=>placeId(r)===id)||'';
+let vroom='다이아몬드',angle=-13,flat=false,zoom=1;
+function mapBtn(r){return '<button class="roomTap" data-venue="'+placeId(r)+'" title="3D 지도에서 위치 보기">'+roomName(r)+' ↗</button>'}
+function mapURL(r){return '#view=map'+(r?'&hall='+placeId(r):'')}
+function siteIndex(){
+ return '<div class="directory">'+[['시간표',...days.map(d=>['2월 '+d+'일 '+dow(d),'#view=schedule&date=2027-02-'+d])],['발표 찾기',['학술대회 통계','#view=stats'],['전체 세션','#view=sessions'],['전체 논문','#view=papers'],['구두발표','#view=oral'],['포스터발표','#view=poster'],['우수논문 후보','#view=candidates'],['관심 발표','#view=favorites']],['소노캄 2층',...roomsList.slice(0,5).map(r=>[roomName(r),mapURL(r)])],['소노벨 타워 C 1층',...roomsList.slice(5).map(r=>[roomName(r),mapURL(r)])]].map(([h,...a])=>'<section><h3>'+h+'</h3>'+a.map(([title,url])=>'<a href="'+url+'">'+title+' ↗</a>').join('')+'</section>').join('')+'</div>'
+}
+const venueMedia=__MEDIA__,dimensions=[[646,275,722,330,286],[597,275,632,330,150],[496,214,555,244,124],[582,185,610,226,81],[611,185,639,226,81],[795,348,919,414,116],[692,348,795,414,91]];
+let photoMode=false,gl,world,cam,modelKey,markers,failed=false;
+const isC=()=>vroom.startsWith('라일락'),hallIndex=()=>roomsList.indexOf(vroom);
+function buildMap(){
+ const overview=mode==='site',lilac=isC(),building=overview?'홍천 비발디파크':places[vroom][1],a=allSessions.filter(x=>x.room===vroom);
+ const tabs=[['','단지 배치'],['다이아몬드','소노캄 2층'],['라일락I','소노벨 타워 C 1층']];
+ const cards=a.map(x=>'<a href="#session='+x.s+'" data-code="'+x.s+'"><small>'+when(x)+'　'+x.slot+'　·　'+x.s+'</small>'+esc(x.name)+'</a>').join('');
+ const tools=overview?'':'<div class="mapTools"><strong>'+building+'</strong><div class="mapButtons">'+(!photoMode&&!flat&&!failed?'<button data-rotate="-20" aria-label="왼쪽 회전">↶</button><button data-rotate="20" aria-label="오른쪽 회전">↷</button><button data-zoom="-1" aria-label="축소">−</button><button data-zoom="1" aria-label="확대">＋</button><button id="center">초기화</button>':'')+['3D','공식 도면','실제 사진'].map((t,i)=>'<button data-display="'+i+'" class="'+((photoMode?2:flat?1:0)===i?'active':'')+'">'+t+'</button>').join('')+'</div></div>';
+ const sources='<div class="mapSources">자료　<a target="_blank" rel="noopener" href="https://www.sonohotelsresorts.com/complex_vp/guidemap">공식 단지 지도 ↗</a><a target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/SCPPR.SCPPR000.dp/dmparse.dm?localCode=1&resortCode=1">소노호텔앤리조트 행사장 도면·사진 ↗</a></div>';
+ $('venues').innerHTML='<div class="mapTitle"><h1>'+(overview?'사이트맵':'3D 실내 지도')+'</h1><span class="sub">강원 홍천군 서면 한치골길 262　·　비발디파크</span></div><div class="levels">'+tabs.map(([r,n],i)=>'<button data-venue="'+placeId(r)+'" class="'+((overview?0:lilac?2:1)===i?'on':'')+'">'+n+'</button>').join('')+'</div><div class="miniRooms">'+roomsList.map(r=>'<button data-venue="'+placeId(r)+'" class="'+(!overview&&r===vroom?'on':'')+'">'+roomName(r)+'</button>').join('')+'</div><div class="mapColumns"><div class="scene">'+tools+'<div id="model"></div><div class="mapCaption">'+(overview?'공식 배치를 참고한 AI 조감도 · 실제 항공사진과 차이가 있습니다. 건물을 눌러 실내로 이동하세요.':photoMode?roomName(vroom)+' · 소노호텔앤리조트 제공 사진 · 행사 당일 좌석 배치는 달라질 수 있습니다.':flat?'공식 층별 도면 · '+roomName(vroom)+' '+(lilac?hallIndex()-3:hallIndex()+1)+'번　<a style="color:#74ffe8" target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/cimage/we/Mice/conference/'+(lilac?1663:1671)+'">전체 도면 ↗</a>':failed?'3D를 지원하지 않는 환경입니다. 공식 도면으로 표시합니다.':'좌우 드래그로 회전 · 발표장 이름으로 선택 · 공식 도면을 바탕으로 재구성한 모형으로 가구와 마감은 예시입니다.')+'</div></div><aside class="mapAside">'+(overview?'<span class="tag plan">행사장 2곳 · 발표장 7개</span><h2>비발디파크</h2><h3>소노캄 · 2층</h3><p>다이아몬드, 루비 Ⅰ·Ⅱ, 사파이어 Ⅰ·Ⅱ</p><button class="btn" data-venue="diamond">소노캄 실내 보기 →</button><h3>소노벨 · 타워 C 1층</h3><p>라일락 Ⅰ·Ⅱ</p><button class="btn" data-venue="lilac1">타워 C 실내 보기 →</button>':'<span class="tag live">'+building+'　·　'+dimensions[hallIndex()][4]+' m²</span><h2>'+roomName(vroom)+'</h2><p>'+places[vroom][2]+'</p><button class="miniPhoto" data-display="'+(photoMode?1:2)+'"><img src="'+(photoMode?venueMedia[lilac?8:7]:venueMedia[hallIndex()])+'"><span>'+(photoMode?'공식 도면':'실제 사진')+' 확대 ↗</span></button><h3>이 방의 세션 · '+a.length+'개</h3><div class="scheduleLinks">'+cards+'</div><a href="#view=papers&room='+encodeURIComponent(vroom)+'" class="btn">이 방의 논문 '+data.filter(t=>t.room===vroom).length+'편 보기 →</a>')+'</aside></div>'+sources+(overview?'<h2>페이지 바로가기</h2>'+siteIndex():'');
+ paint();
+ let start=null,drag=false,model=$('model');
+ if(overview||flat||photoMode||failed)return;
+ model.onpointerdown=e=>{start=[e.clientX,angle];drag=false};
+ model.onpointermove=e=>{if(!start||!e.buttons)return;let dx=e.clientX-start[0];if(Math.abs(dx)>5){drag=true;model.setPointerCapture(e.pointerId);angle=start[1]+dx*.35;paint()}};
+ model.onpointerup=model.onpointercancel=()=>{if(drag)saveCamera();start=null};
+}
+function visitRoom(id){let stay=id&&mode==='map',wasFlat=stay&&flat,wasPhoto=stay&&photoMode;navigate(()=>{setMode(id?'map':'site');vroom=fromId(id)||'다이아몬드';angle=-13;flat=!!wasFlat;photoMode=!!wasPhoto;zoom=1},{keep:mode==='map'||mode==='site'})}
+function saveCamera(){activeHash=makeHash();history.replaceState(history.state,'',activeHash)}
+function paint(){
+ const box=$('model');if(!box||box.offsetWidth===0)return;
+ if(mode==='site'){box.innerHTML='<div class="campus"><img alt="비발디파크 단지 AI 조감도" src="'+venueMedia[9]+'"><svg viewBox="0 0 760 507"><polygon data-venue="diamond" points="222,121 276,69 462,65 495,110 474,161 375,151 258,209 222,181"/><polygon data-venue="lilac1" points="123,375 279,220 342,207 363,229 363,328 195,466 122,430"/></svg><span class="landmark" style="left:85%;top:11%">오션월드</span><span class="landmark" style="left:72%;top:51%">주차장</span><span class="landmark" style="left:62%;top:86%">스키장</span><button class="pin" data-venue="diamond" style="left:45%;top:30%">소노캄 · 2F ↗</button><button class="pin" data-venue="lilac1" style="left:34%;top:69%">소노벨 타워 C · 1F ↗</button></div>';return}
+ if(photoMode){box.innerHTML='<img class="photoView" alt="'+roomName(vroom)+' 내부" src="'+venueMedia[hallIndex()]+'">';return}
+ if(flat||failed){
+ const c=isC(),[x,y,w,h]=c?[406,56,576,445]:[386,118,422,322];
+ box.innerHTML='<div class="planWrap" style="aspect-ratio:'+w+'/'+h+'"><div class="floorplan" style="position:absolute;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%;width:'+108400/w+'%"><img alt="공식 도면" src="'+venueMedia[c?8:7]+'"></div>'+dimensions.map(([a,b,d,e],i)=>(i>=5)!==c?'':'<button aria-label="'+roomName(roomsList[i])+'" data-venue="'+placeId(roomsList[i])+'" class="hit '+(hallIndex()===i?'sel':'')+'" style="left:'+(a-x)*100/w+'%;top:'+(b-y)*100/h+'%;width:'+(d-a)*100/w+'%;height:'+(e-b)*100/h+'%"></button>').join('')+'</div>';return}
+ if(!gl){try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;gl.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)))}catch{failed=true;buildMap();return}}
+ if(modelKey!==vroom){createFloor();modelKey=vroom}
+ if(!box.contains(gl.domElement)){box.replaceChildren(gl.domElement);markers.forEach(m=>box.append(m.el))}
+ const w=box.clientWidth,h=Math.round(w*(w<540?.92:.69)),c=isC(),theta=angle*Math.PI/180,dist=(c?535:277)*(1+Math.max(0,Math.abs(Math.sin(theta))-.32)*.21)/zoom;
+ gl.setSize(w,h,false);cam=new THREE.OrthographicCamera(-dist/2,dist/2,dist*h/w/2,-dist*h/w/2,.1,2600);
+ const [ax,az,bx,bz]=dimensions[hallIndex()],f=Math.max(0,zoom-1)*1.4,tx=(c?710:610)*(1-f)+f*(ax+bx)/2,tz=(c?300:275)*(1-f)+f*(az+bz)/2;
+ cam.position.set(tx+550*Math.sin(theta),690,tz+550*Math.cos(theta));cam.lookAt(tx,0,tz);cam.updateMatrixWorld();gl.render(world,cam);
+ const used=[];
+ for(let m of [...markers].sort((a,b)=>b.priority-a.priority)){
+ let p=m.pos.clone().project(cam),l=(1+p.x)*w/2,t=(1-p.y)*h/2,b=m.el,ww=b.offsetWidth/2,hh=b.offsetHeight/2;
+ l=Math.min(w-ww-2,Math.max(ww+2,l));t=Math.min(h-hh-3,Math.max(hh+3,t));
+ const overlaps=()=>used.some(([x,y,u,v])=>Math.abs(x-l)<ww+u+2&&Math.abs(y-t)<hh+v+2);
+ b.style.visibility='visible';if(Math.abs(p.x)>1.05||Math.abs(p.y)>1.05){b.style.visibility='hidden';continue}if(overlaps()){if(m.priority&&w<550&&m.el.textContent.includes('사파이어')){l+=m.el.textContent.endsWith('II')?23:-23}if(!m.priority)b.style.visibility='hidden';else{let orig=t;for(let j=1;j<9&&overlaps();j++){let candidate=orig+(j%2?-1:1)*Math.ceil(j/2)*(hh*2+3);if(candidate>=hh&&candidate<=h-hh)t=candidate}}}
+ b.style.left=l+'px';b.style.top=t+'px';used.push([l,t,ww,hh])
+ }
+}
+window.addEventListener('resize',()=>{if(mode==='map'&&!flat&&!photoMode)paint()});
+function createFloor(){
+const T=THREE,c=isC(),k=c?2:1;
+if(world)world.traverse(m=>{m.shadow?.dispose();m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();m.dispose?.()});
+world=new T.Scene();markers=[];
+world.add(new T.HemisphereLight(0xfff6eb,0xbec9db,1.9));let sun=new T.DirectionalLight(0xfff5df,2.1);sun.position.set(-300,550,160);sun.target.position.set(c?708:610,0,c?290:275);sun.position.add(sun.target.position);world.add(sun.target);sun.castShadow=true;let rad=155*k;Object.assign(sun.shadow.camera,{left:-rad,right:rad,top:rad,bottom:-rad,far:1200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00014;sun.shadow.normalBias=.13*k;world.add(sun);
+const batches={},unit=new T.Object3D();
+function add(x,z,y,w,d,h,color,type='box',rot=0){
+ unit.position.set(x,y,z);unit.rotation.set(0,rot,0);unit.scale.set(w,h,d);unit.updateMatrix();
+ (batches[type]??=[]).push([unit.matrix.clone(),new T.Color(color)])
+}
+const rect=(a,b,x,z,y,h,col,t)=>add((a+x)/2,(b+z)/2,y,(x-a),z-b,h,col,t);
+function tag(x,z,i){
+ let el=document.createElement(typeof i==='number'?'button':'span'),r=roomsList[i];
+ el.className='hallpin '+(r?i===hallIndex()?'sel':'':'minor');if(r)el.dataset.venue=placeId(r);
+ el.textContent=r?roomName(r):i;markers.push({pos:new T.Vector3(x,r?5*k:2*k,z),el,priority:r?i===hallIndex()?2:1:0})
+}
+function base(a,b,x,z){
+ rect(a,b,x,z,-3*k,5*k,0x333845);rect(a,b,x,z,-.65*k,1.2*k,0xd6bc93);
+ for(let u=a;u<x;u+=8*k)for(let v=b;v<z;v+=8*k)rect(u,v,Math.min(u+7.95*k,x),Math.min(v+7.95*k,z),0,.15*k,((u+v)/k)%16?0xe3dace:0xd9d1c4)
+}
+function edge(a,b,x,z,H=7,col=0xac815c){
+ rect(a,b,x,z,H*k/2,H*k,col);rect(a-.14*k,b-.14*k,x+.14*k,z+.14*k,H*k,.38*k,0xffe1af);
+ rect(a-.1*k,b-.1*k,x+.1*k,z+.1*k,k,.45*k,0x674633)
+}
+function plant(x,z){
+ add(x,z,1.6*k,3*k,3*k,3*k,0x806047,'round');
+ for(let j=0;j<8;j++)add(x+1.35*k*Math.cos(j*2.4),z+1.35*k*Math.sin(j*2.4),(4+j%3)*k,2.8*k,1.3*k,3.8*k,[0x32654d,0x639051,0x36683a][j%3],'leaf',-j*2.4)
+}
+function support(a,b,x,z,name){
+ rect(a,b,x,z,1*k,2*k,0xa99b8b);edge(a,b,x,b+k);edge(a,b,a+k,z);edge(x-k,b,x,z);edge(a,z-k,x,z,3);
+ if(name)tag((a+x)/2,(z+b)/2,name)
+}
+if(c){
+ base(490,141,691,348);base(690,245,922,414);base(583,347,692,467);
+ support(691,245,849,325,'크리스탈볼룸');support(850,248,920,325);support(640,348,692,466,'로즈 I');support(635,264,690,329,'화장실');support(532,264,560,329,'승강기');
+ for(let j=0;j<12;j++)rect(562,265+j*5,586,270+j*5,.6*j,1.3*j+.1,0xafaaa2);
+ tag(597,217,'로비');plant(627,274);plant(682,253);plant(573,211);plant(597,355);
+ edge(490,141,492,348);edge(490,141,690,143);edge(583,347,585,467)
+}else{
+ base(495,213,582,245);base(526,244,597,278);base(582,185,698,276);base(596,275,722,330);base(596,330,647,380);base(697,228,722,275);
+ support(640,198,661,226);support(669,185,697,226);support(662,235,701,275,'화장실');support(596,331,632,377,'승강기');
+ for(let j=0;j<24;j++)rect(573+2*j,246,575+2*j,258,j*.19,.38*j+.2,0x888890);
+ edge(573,245,621,246,5);edge(573,258,621,259,5);tag(597,251,'에스컬레이터');
+ plant(567,250);plant(654,232);plant(706,268);plant(640,362);edge(720,228,722,275);edge(526,277,597,278,3);edge(526,245,527,278,3)
+}
+dimensions.forEach(([a,b,x,z],i)=>{
+ if((i>=5)!==c)return;
+ const W=x-a,D=z-b,X=(x+a)/2,Z=(z+b)/2,active=i===hallIndex(),purple=i===0||i===3||i===4,sapp=i===3||i===4,reverse=i===2||sapp,s=reverse?-1:1;
+ const at=(dx,dz,y,w,d,h,col,t)=>add(X+dx*k,reverse?z-dz*k:b+dz*k,y*k,w*k,d*k,h*k,col,t);
+ const mat=sapp?0x576774:i===0?0x6d676a:0x776e65;
+ rect(a,b,x,z,.21*k,.35*k,mat);
+ for(let j=1;j<D/k;j+=1.25)at(0,j,.41,W/k-.5,.17,.04,j%5===1?0xa49a79:0x8b8780);
+ for(let j=1;j<W/k;j+=2.4)at(j-W/k/2,D/k/2,.42,.12,D/k,.04,0x898080);
+ const height=active?8:5.6;
+ for(let side of [-1,1]){
+ let u=X+side*(W-k)/2;edge(u-k/2,b,u+k/2,z,height,sapp?0x667784:0xcaa982);
+ for(let j=1;j<D/k-1;j+=5){at(side*(W/k/2-1),j,height/2,.48,.4,height,0x815f46);at(side*(W/k/2-1.2),j,height*.8,.5,.6,1.2,0xffe2a1,'light')}
+ }
+ for(let j=0;j<W/k-1;j+=5)at(j-W/k/2+2.5,D/k-.6,height/2,4.85,1,height,sapp?0x8297a1:0xc39970);
+ at(0,D/k-1.25,height*.6,Math.min(16,W/k*.63),.6,height*.76,0x302b30);
+ at(0,D/k-1.6,height*.6,Math.min(15,W/k*.59),.24,height*.65,0xe9f0f2,'light');
+ at(0,D/k-3,.8,W/k*.76,4,1,0x55403c);
+ for(let side of [-1,1])at(side*(W/k*.25-1.8),.6,1.3,W/k*.5-4,1,2.5,0xa17554);
+ function chair(u,v,r){
+ let dx=Math.sin(r),dz=Math.cos(r);
+ at(u,v,.64,1.9,1.9,.43,0x403633,'round');at(u,v,1.35,1.65,1.65,1.24,purple?0xf3eee1:0x46302b,'round');
+ add(X+(u+.72*dx)*k,reverse?z-(v+.72*dz)*k:b+(v+.72*dz)*k,2.45*k,1.75*k,.42*k,2.6*k,purple?0xfff9ed:0x593b2d,'box',s*r)
+ }
+ if(i===0||i===5){
+ let n=i===0?5:4,m=i===0?3:2;
+ for(let j=0;j<n;j++)for(let l=0;l<m;l++){
+ let u=(j-(n-1)/2)*W/k/n,v=7+l*(D/k-9)/m;
+ at(u,v,1.55,7,7,2.3,i===5?0x152439:0x534064,'round');at(u,v,2.78,7.3,7.3,.23,i===5?0x384d71:0x87689a,'round');
+ for(let r=0;r<6;r++)chair(u+4.25*Math.sin(r*1.047),v+4.25*Math.cos(r*1.047),r*1.047)
+ }
+ }else{
+ let n=Math.max(2,Math.floor((W/k-3)/10));
+ for(let j=0;j<n;j++)for(let v=5;v<D/k-6;v+=5.6){
+ let u=(j-(n-1)/2)*(W/k-3)/n;
+ at(u,v,1.65,7.9,2.1,2.4,purple?0x533867:0xa36c3c);at(u,v,2.96,8.1,2.4,.25,purple?0x896896:0xe6b977);
+ for(let q of [-1,1])chair(u+q*1.95,v-2,Math.PI)
+ }
+ }
+ if(active){
+ for(let j of [0,1,2]){
+ let off=(1-j)*.58*k,col=[0x00b89b,0x18ffe2,0xd1fffa][j];
+ for(let side of [-1,1]){
+ add(X+side*(W/2+off),Z,(height+.45)*k,.68*k,D+2*k,.5*k,col,'light');
+ add(X,Z+side*(D/2+off),(height+.45)*k,W+2*k,.68*k,.5*k,col,'light')
+ }}
+ }
+ tag(X,Z,i)
+});
+for(let [type,items] of Object.entries(batches)){
+ let geo=type==='round'?new T.CylinderGeometry(.5,.5,1,12):type==='leaf'?new T.SphereGeometry(.5,7,5):new T.BoxGeometry();
+ let mesh=new T.InstancedMesh(geo,type==='light'?new T.MeshBasicMaterial():new T.MeshStandardMaterial({roughness:.8}),items.length);
+ items.forEach(([m,color],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,color)});mesh.receiveShadow=mesh.castShadow=type!=='light';world.add(mesh)
+}
+}
+const modes={stats:'stats',map:'map',site:'site',home:'schedule',cards:'sessions',all:'papers','구두':'oral','포스터':'poster','우수':'candidates',lab:'aprl',star:'favorites'};
+const keys=['q','kind','room','session'];
+let activePaper='',lastTyped=0,activeHash='',restoring=false;
+history.scrollRestoration='manual';
+function makeHash(paper=activePaper){
+ const params=new URLSearchParams();
+ params.set('view',modes[mode]);
+ if(mode==='map')params.set('hall',placeId(vroom));
+ if(mode==='site'||mode==='map'){if(angle!==-13)params.set('angle',Math.round(angle));if(photoMode)params.set('photo','1');if(flat)params.set('flat','1');if(zoom!==1)params.set('zoom',zoom.toFixed(1))}
+ if(mode==='home'){params.set('date','2027-02-'+tday);if(!timeline)params.set('order','time')}
+ if(day)params.set('day',day);
+ if(grid!==(mode==='home'||mode==='cards'))params.set('layout',grid?'grid':'list');
+ if(mode==='cards'&&slide)params.set('banner',slide+1);
+ for(let k of keys)if($(k).value)params.set(k,$(k).value);
+ if(paper)params.set('paper',paper);
+ return '#'+params
+}
+function savePos(){
+ if(restoring||activeHash!==location.hash)return;
+ let h=history.state||{};
+ if(h.y!==scrollY||h.d!==$('detail').scrollTop)history.replaceState({...h,y:scrollY,d:$('detail').scrollTop},'')
+}
+function updateTitle(){
+ const x=papers.get(activePaper),s=$('session').value;
+ document.title='KRoC 2027 · '+(mode==='stats'?'학술대회 통계':mode==='site'?'사이트맵':mode==='map'?roomName(vroom)+' 실내 지도':x?x.id+' '+x.title:s?s+' '+groups.get(s)[0].name:$('q').value?'검색 · '+$('q').value:!$('timetable').hidden?'2월 '+tday+'일 '+dow(tday)+' 시간표':$('count').innerText);
+}
+function draw(y=0,d=0){
+ restoring=true;
+ if(!activePaper&&$('detail').open)$('detail').close();
+ hero();render();
+ const s=$('session').value;
+ if(s)$('list').insertAdjacentHTML('afterbegin','<button id="back" class="btn goBack">← '+(history.state?.origin==='schedule'?dow(groups.get(s)[0].day.slice(-2))+' 시간표로 돌아가기':history.state?.origin==='map'?'지도':history.state?.origin?'이전 목록으로 돌아가기':'해당 요일 시간표 보기')+'</button>');
+ if(activePaper){show(activePaper);$('detail').scrollTop=d}
+ scrollTo(0,y);updateTitle();restoring=false;savePos()
+}
+function navigate(edit,opts={}){
+ savePos();
+ const old=history.state||{},before=activeHash,top=scrollY;
+ const origin=(mode==='map'||mode==='site')?'map':!$('timetable').hidden?'schedule':'list';
+ if(!opts.typing)lastTyped=0;
+ edit();
+ const hash=makeHash();
+ if(hash===before&&!opts.replace){if(!opts.keep)scrollTo(0,0);return}
+ let state={kroc:true,origin:opts.session?origin:opts.paper?old.origin:null,fromPaper:!!opts.paper,y:opts.keep?top:0,d:0};
+ history[opts.replace?'replaceState':'pushState'](state,'',hash);
+ activeHash=hash;draw(state.y);
+}
+function restore(){
+ lastTyped=0;
+ const p=new URLSearchParams(location.hash.slice(1)),st=history.state?.kroc?history.state:{};
+ mode=Object.keys(modes).find(k=>modes[k]===p.get('view'))||((p.has('session')||p.has('paper')||p.has('q'))?'all':'home');
+ vroom=fromId(p.get('hall'))||'다이아몬드';angle=p.has('angle')&&Number.isFinite(+p.get('angle'))?(+p.get('angle'))%360:-13;photoMode=p.get('photo')==='1';flat=p.get('flat')==='1';zoom=Math.min(1.6,Math.max(.7,Number(p.get('zoom'))||1));
+ tday=days.find(d=>p.get('date')==='2027-02-'+d)||'15';
+ day=days.includes(p.get('day'))?p.get('day'):'';
+ timeline=p.get('order')!=='time';
+ slide=['1','2','3'].includes(p.get('banner'))?Number(p.get('banner'))-1:0;
+ grid=p.has('layout')?p.get('layout')==='grid':mode==='home'||mode==='cards';
+ for(let k of keys){let value=p.get(k)||'';if(k!=='q'&&![...$(k).options].some(o=>o.value===value))value='';$(k).value=value}
+ activePaper=papers.has(p.get('paper'))?p.get('paper'):'';
+ if(activePaper&&!p.has('view')&&!$('session').value)$('session').value=papers.get(activePaper).s;
+ if($('session').value)grid=false;
+ activeHash=makeHash();history.replaceState({...st,kroc:true},'',activeHash);
+ draw(st.y||0,st.d||0)
+}
+window.addEventListener('popstate',restore);
+window.addEventListener('hashchange',()=>{if(location.hash!==activeHash)restore()});
+window.addEventListener('scroll',savePos,{passive:true});
+$('detail').addEventListener('scroll',savePos,{passive:true});
+function clear(){day='';activePaper='';slide=0;for(const k of keys)$(k).value=''}
+function setMode(m){photoMode=false;clear();if(m==='site'||m==='map'){angle=-13;zoom=1;flat=false;vroom='다이아몬드'}mode=m;grid=m==='home'||m==='cards';if(['구두','포스터'].includes(m))$('kind').value=m}
+function go(m){navigate(()=>setMode(m))}
+function home(){navigate(()=>{setMode('home');tday='15';timeline=true})}
+function openSession(s){navigate(()=>{const d=groups.get(s)[0].day.slice(-2);setMode('all');tday=d;$('session').value=s},{session:true})}
+function closePaper(){
+ if(!activePaper)return;
+ if(history.state?.fromPaper)history.back();
+ else navigate(()=>activePaper='',{replace:true,keep:true})
+}
+function paperLink(id){return '#session='+papers.get(id).s+'&paper='+id}
+async function copyHere(button){
+ const link=location.href;
+ try{await navigator.clipboard.writeText(link);const text=button.innerHTML;button.textContent='복사 완료';setTimeout(()=>button.innerHTML=text,1300)}
+ catch{prompt('현재 화면 주소',link)}
+}
+$('detail').addEventListener('cancel',e=>{e.preventDefault();closePaper()});
+$('detail').onclick=e=>{if(e.target===$('detail'))closePaper()};
+$('star').onclick=()=>go(mode==='star'?'home':'star');
+$('clear').onclick=home;
+$('layout').onclick=()=>navigate(()=>{grid=!grid;if(mode==='home')mode='cards'});
+$('q').oninput=e=>{
+ if(e.isComposing)return;
+ const now=Date.now(),replace=lastTyped&&now-lastTyped<900;
+ navigate(()=>{if(['stats','site','map'].includes(mode))mode='all';if($('q').value&&$('session').value)$('session').value=''}, {replace,typing:true});
+ lastTyped=now
+};
+$('q').addEventListener('compositionend',()=>{$('q').oninput({})});
+$('q').onblur=()=>lastTyped=0;
+$('q').onkeydown=e=>{if(e.key==='Enter')lastTyped=0};
+for(const k of ['kind','room','session'])$(k).onchange=()=>{
+ if(k==='session'&&$(k).value){openSession($(k).value);return}
+ navigate(()=>{if(k!=='session')$('session').value='';if(k==='kind'&&['구두','포스터'].includes(mode))mode=$(k).value||'all'})
+};
+document.addEventListener('click',e=>{
+ const venue=e.target.closest('[data-venue]');if(venue){e.preventDefault();visitRoom(venue.dataset.venue);return}
+ const b=e.target.closest('button,polygon[data-venue],a[data-paper],a[data-code]');if(!b)return;const a=b.dataset;
+ if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()}
+ if(a.display!==undefined){navigate(()=>{photoMode=a.display==='2';flat=a.display==='1'},{keep:true});requestAnimationFrame(()=>document.querySelector('#venues .scene')?.scrollIntoView({block:'start',behavior:'instant'}));return}
+ if(a.rotate||a.zoom||b.id==='flat'||b.id==='center'){navigate(()=>{if(a.rotate)angle+=Number(a.rotate);if(a.zoom)zoom=Math.max(.7,Math.min(1.6,Math.round((zoom+.1*Number(a.zoom))*10)/10));if(b.id==='flat')flat=!flat;if(b.id==='center'){angle=-13;zoom=1;flat=false}},{keep:true});return}
+ if(a.copy!==undefined){copyHere(b);return}
+ if(a.mode)go(a.mode);
+ if(a.week)navigate(()=>tday=a.week);
+ if(a.view)navigate(()=>timeline=a.view==='matrix',{keep:true});
+ if(a.date)navigate(()=>{tday=a.date;setMode('home')});
+ if(a.day!==undefined)navigate(()=>{if(mode==='home')mode='cards';day=a.day;$('session').value=''});
+ if(a.code)openSession(a.code);
+ if(b.id==='back'){
+  if(history.state?.origin)history.back();
+  else navigate(()=>{tday=groups.get($('session').value)[0].day.slice(-2);setMode('home')})
+ }
+ if(a.paper)navigate(()=>activePaper=a.paper,{paper:true,keep:true});
+ if(a.save){let id=a.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}
+ document.querySelectorAll('[data-save="'+id+'"]').forEach(t=>{t.classList.toggle('mark',saved.has(id));t.setAttribute('aria-pressed',saved.has(id))});$('saved').textContent=saved.size;if(mode==='star'&&!activePaper)render()}
+});
+$('csv').onclick=()=>{const a=[['날짜','유형','세션','세션명','장소','시간표 세션 시간','번호','시작','저자 검색 종료','제목','발표자','저자','논문 화면','관심','세션 원문','키워드','초록','초록 링크'],...shown.map(x=>[x.day,x.kind,x.s,x.name,x.room,x.slot,x.id,x.time,x.end,x.title,x.who,x.authors,location.href.split('#')[0]+paperLink(x.id),saved.has(x.id)?'★':'',x.url,x.kw,x.abs,x.source])];const csv=a.map(row=>row.map(v=>'"'+v.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.download='KRoC2027_'+shown.length+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
+restore()
+</script></html>

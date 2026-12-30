@@ -1,0 +1,3 @@
+const paths={search:'M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',heart:'M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l3 2',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',arrow:'M3 12h18m-7-7 7 7-7 7',x:'M5 5l14 14M5 19 19 5',list:'M3 5h18M3 12h18M3 19h18',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',down:'M12 3v12M7 10l5 5 5-5M3 16v5h18v-5',go:'M5 19 19 5M7 5h12v12'}
+const ic=k=>'<svg style="vertical-align:middle" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i))
