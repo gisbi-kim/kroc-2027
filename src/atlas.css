@@ -32,3 +32,12 @@
 @media(max-width:900px){.atlasSplit{grid-template-columns:1fr}.atlasPlot canvas{height:min(88vw,500px)}.atlasTools select{max-width:130px}.atlasLegend{gap:4px 10px}.atlasLegend button{font-size:11px}.atlasMain h2{font-size:17px}.atlasTitle h1{font-size:23px}.atlasTitle p{margin-bottom:0}}
 
 @media(max-width:580px){.atlasTools{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}.atlasTools input{grid-column:1/-1}.atlasTools select{width:100%;max-width:none}.atlasTools button{min-height:38px}.atlasTools button:not(:last-child){width:40px}}
+
+.markerKeys{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.markerKeys button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:8px;color:#304b6b;background:#f1f5fa;padding:6px 10px;font-size:13px;font-weight:700}
+.markerKeys button:hover{border-color:#8ba6c9}.markerKeys button[aria-pressed=true]{background:#18335a;color:white}
+.markerKeys i{display:block;width:10px;height:10px;background:currentColor;border-radius:50%}
+.markerKeys [data-shape="1"] i{border-radius:0;width:13px;height:12px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.markerKeys [data-shape="2"] i{border-radius:0;transform:rotate(45deg);margin:0 2px}
+.atlasLegend i{border-radius:2px;width:13px;height:6px}
+@media(max-width:460px){.markerKeys{gap:4px;padding-inline:8px}.markerKeys button{padding:7px 6px;font-size:12px}}
