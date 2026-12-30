@@ -36,15 +36,22 @@ a.race{--accent:#225769;--tint:#e0f2f6}a.social{--accent:#a62052;--tint:#ffe6ef}
 @media(max-width:1200px){.dayrow small{display:none}.clocktop{flex-wrap:wrap}}
 @media(max-width:520px){.dayrow button{padding:6px 3px;align-items:center}.dayrow b{font-size:14px}.dayrow strong{font-size:13px}.legend{flex-wrap:wrap}.eventNotes{font-size:13px}}
 .talkMeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;background:#fff1d9;color:#843c09;padding:14px;border-radius:10px}.talkMeta button{font-size:15px}.speakers{padding-left:24px;line-height:1.55}.speakers li{margin:9px 0}.speakers li::marker{color:#994407;font-weight:700}
+.brief{background:#edf5ff;color:#143462;border-radius:14px;padding:16px 18px;margin:18px 0;overflow-wrap:anywhere}
+.brief b{font-size:15px;color:#114ab0}.brief small,.abstractBlock small{margin-left:9px;font-size:12px;border-radius:6px;background:#e6eefc;color:#27569e;padding:3px 7px;font-weight:650;vertical-align:middle}
+.brief small{background:white}.abstractBlock small.original{background:#e0f6ee;color:#006950}
+.dlg .brief p{margin:6px 0 0;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.dlg .abstractBlock p{margin:8px 0;line-height:1.82}.abstractBlock+.abstractBlock{border-top:1px solid var(--line);margin-top:20px}
+.dlg h2{overflow-wrap:anywhere}.dlg p[lang=ko]{word-break:keep-all;overflow-wrap:anywhere}
+__ATLASCSS__
 </style>
 <header class="wrap top"><button class="brand" onclick="home()"><svg viewBox="0 0 36 36" style="stroke:none"><rect x="1" y="1" width="34" height="34" rx="10" fill="#1657ee"/><path d="M9 17h18v9H9zM18 17v-6" fill="none" stroke="white" stroke-width="2.3"/><circle cx="18" cy="9" r="3" fill="#ffd151"/><path d="M14 21v2m8-2v2" stroke="white" stroke-width="2"/></svg>KRoC<b>2027</b><small>논문 탐색</small></button>
 <label class="search"><span data-i="search"></span><input id="q" aria-label="논문 검색" placeholder="제목, 저자, 키워드, 초록 검색" type="search"></label>
 <div class="actions"><button data-copy title="현재 화면 주소 복사"><span data-i="go"></span>주소 복사</button><button id="star"><span data-i="heart"></span> 관심 <strong id="saved">0</strong></button><button id="csv"><span data-i="down"></span> CSV</button></div></header>
-<nav><div class="wrap bar"><button data-mode="home">시간표</button><button data-mode="cards">전체 세션</button><button data-mode="all">전체 논문</button><button data-mode="구두">구두발표</button><button data-mode="포스터">포스터발표</button><button data-mode="우수">우수논문 후보</button><button data-mode="stats">통계</button><button data-mode="site">사이트맵</button><button data-mode="map">3D 실내 지도</button><small>2026.12.30 기준　·　<a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">학회 시간표 ↗</a></small></div></nav>
+<nav><div class="wrap bar"><button data-mode="home">시간표</button><button data-mode="cards">전체 세션</button><button data-mode="all">전체 논문</button><button data-mode="구두">구두발표</button><button data-mode="포스터">포스터발표</button><button data-mode="우수">우수논문 후보</button><button data-mode="atlas">논문 맵</button><button data-mode="stats">통계</button><button data-mode="site">사이트맵</button><button data-mode="map">3D 실내 지도</button><small>2026.12.30 기준　·　<a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">학회 시간표 ↗</a></small></div></nav>
 <main class="wrap"><section id="venues" hidden></section><section id="timetable"></section><section class="intro" id="intro"><div class="hero" id="hero"></div><div class="agenda" id="agenda"></div></section>
 <div class="row between heading" id="heading"><h2 id="count"></h2><div class="toolbar"><select id="kind" aria-label="유형"><option value="">전체 유형</option><option>구두</option><option>포스터</option></select><select id="room" aria-label="장소"><option value="">전체 장소</option></select><select id="session" aria-label="세션"><option value="">전체 세션</option></select><button class="tool" id="clear">초기화</button><button class="tool" id="layout"></button></div></div>
 <div class="tabs"><button data-day="">전체 일정</button><button data-day="15">2.15 월</button><button data-day="16">2.16 화</button><button data-day="17">2.17 수</button></div>
-<p class="note">학회 초록 링크 944개 · 파일에 포함된 초록과 키워드 401편 · 초록 검색은 포함된 본문에만 적용됩니다.</p><div id="list"></div>
+<p class="note"><span id="abstractCoverage"></span> · 제목, 저자, 키워드, 요약 및 한영 초록을 검색할 수 있습니다.</p><div id="list"></div>
 <footer class="foot"><b>KRoC 2027　·　제22회 한국로봇종합학술대회</b><p class="note">한국로봇학회 <a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">시간표</a> 및 공개 초록 기준입니다. 전체 일정은 한국 시간이며 포스터는 세션 공통 시간을 따릅니다. 종료 시각이 다른 세션은 두 값을 모두 표시했습니다. 별도 행사인 KROS RED Awards는 제외했습니다. 관심 목록은 브라우저에 저장됩니다.</p><p>화면 구성 참고 · <a href="https://gisbi-kim.github.io/spatial-ai-2027/">Spatial AI 2027</a>　/　삽화는 세션명과 발표 주제에 맞춰 제작했습니다.</p><a class="quietLab" href="#view=aprl">APRL 논문 모아보기 ↗</a></footer></main>
 <button id="up" class="btn" hidden onclick="scrollTo(0,0)">↑ 맨 위</button>
 <dialog id="detail"><div class="dhead"><b id="number"></b><button data-copy class="tool">주소 복사</button><button aria-label="닫기" onclick="closeDetail()" data-i="x"></button></div><div class="dlg" id="body"></div></dialog>
@@ -57,7 +64,7 @@ try{JSON.parse(localStorage.getItem(key)||'[]').forEach(x=>saved.add(x))}catch{}
 
 let day='',mode='home',grid=true,shown=[],slide=0;
 const when=x=>'2.'+x.day.slice(-2)+' ('+['월','화','수'][Number(x.day.slice(-2))-15]+')',time=x=>x.kind==='포스터'?x.slot:x.time+'–'+x.end;
-for(const x of data){x.index=[x.id,x.name,x.kind,x.day,x.time,x.room,x.title,x.who,x.authors,x.kw,x.abs,x.num].join(' ').toLowerCase();if(!groups.has(x.s))groups.set(x.s,[]);groups.get(x.s).push(x);papers.set(x.id,x)}
+for(const x of data){x.index=[x.id,x.name,x.kind,x.day,x.time,x.room,x.title,x.who,x.authors,x.kw,x.abs,x.translation,x.brief,x.titleAlt,x.num].join(' ').toLowerCase();if(!groups.has(x.s))groups.set(x.s,[]);groups.get(x.s).push(x);papers.set(x.id,x)}
 const codes=[...groups.keys()];
 for(const r of new Set(data.map(x=>x.room)))$('room').add(new Option(r,r));
 for(const [s,[x]] of groups)$('session').add(new Option(s+' · '+x.name,s));
@@ -67,7 +74,21 @@ hero()
 $('agenda').innerHTML='<div class="row between"><h3>'+ic('clock')+' 날짜별 일정</h3><span class="sub">2027년 2월</span></div>'+['15','16','17'].map((d,i)=>{let a=data.filter(x=>x.day.endsWith(d));return '<button data-date="'+d+'"><span class="due '+(i?'later':'')+'">'+d+'일 '+['월','화','수'][i]+'</span>'+new Set(a.map(x=>x.s)).size+'개 세션<time>'+a.length+'편　›</time></button>'}).join('')+'<button data-mode="우수"><span class="due later">추천</span>우수논문 후보<time>16편　›</time></button>';
 function warn(x){const last=groups.get(x.s).at(-1).end;return last>x.slot.slice(-5)?'<div class="notice">시간표 '+x.slot+' · '+(x.kind==='포스터'?'저자 검색상 종료 ':'마지막 발표 종료 ')+last+'</div>':''}
 function fav(x){return '<button data-save="'+x.id+'" aria-pressed="'+saved.has(x.id)+'" class="savebtn '+(saved.has(x.id)?'mark':'')+'" aria-label="'+x.id+' 관심 발표">'+ic('heart')+'</button>'}
-function show(id){let x=papers.get(id);$('number').textContent=x.id+'　·　'+x.kind+'발표';$('body').innerHTML='<h2>'+esc(x.title)+'</h2><p>'+esc(x.authors)+'</p>'+'<div class="stats"><div><small>발표자</small><b>'+esc(x.who)+'</b></div><div><small>'+when(x)+'</small><b>'+time(x)+'</b></div><div><small>발표장</small><b>'+mapBtn(x.room)+'</b></div></div><b class="accent">'+x.s+'　'+esc(x.name)+'</b>'+warn(x)+'<h3>초록</h3><p class="abs">'+esc(x.abs||'이 파일에는 초록 본문이 없습니다. 아래 ‘학회 초록’에서 확인하세요.')+'</p>'+(x.kw?'<div class="call"><strong>키워드</strong>'+esc(x.kw)+'</div>':'')+'<div class="links"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(x.source)+'">학회 초록 ↗</a><a class="btn" target="_blank" rel="noopener" href="'+esc(x.url)+'">세션 원문 ↗</a>'+fav(x)+'</div>';$('detail').showModal();$('detail').scrollTop=0}
+const fullCount=data.filter(x=>x.translation&&x.brief).length;
+$('abstractCoverage').textContent='논문 '+data.length+'편 · 한영 초록과 요약 '+fullCount+'편';
+function paperText(x){
+ if(!x.translation){
+  const note=x.sn?'학회에 등록된 내용이 짧아 연구 방법과 결과를 확인할 수 없습니다.':'학회 초록 원문을 아직 확인하지 못했습니다.';
+  return `<section class="brief"><b>제목으로 본 연구 주제</b><small>AI 해설</small><p>${esc(x.brief||x.title)}</p>${x.titleAlt?'<p><small>제목 번역</small> '+esc(x.titleAlt)+'</p>':''}</section><p class="sub">${note}</p>`;
+ }
+ const block=(lang,title)=>{
+  const original=x.lang===lang;
+  return `<section class="abstractBlock"><h3>${title}<small class="${original?'original':''}">${original?'학회 원문':'AI 번역'}</small></h3><p class="abs" lang="${lang}">${esc(original?x.abs:x.translation)}</p></section>`;
+ };
+ return `<section class="brief"><b>핵심 요약</b><small>AI 요약</small><p>${esc(x.brief)}</p></section>
+ ${block('ko','한국어 초록')}${block('en','English Abstract')}`;
+}
+function show(id){let x=papers.get(id);$('number').textContent=x.id+'　·　'+x.kind+'발표';$('body').innerHTML='<h2>'+esc(x.title)+'</h2><p>'+esc(x.authors)+'</p>'+'<div class="stats"><div><small>발표자</small><b>'+esc(x.who)+'</b></div><div><small>'+when(x)+'</small><b>'+time(x)+'</b></div><div><small>발표장</small><b>'+mapBtn(x.room)+'</b></div></div><b class="accent">'+x.s+'　'+esc(x.name)+'</b>'+warn(x)+'<button class="nearLink" data-focus="'+x.id+'">논문 맵에서 유사 논문·저자 TOP 5 보기 →</button>'+paperText(x)+(x.kw?'<div class="call"><strong>키워드</strong>'+esc(x.kw)+'</div>':'')+'<div class="links"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(x.source)+'">학회 초록 ↗</a><a class="btn" target="_blank" rel="noopener" href="'+esc(x.url)+'">세션 원문 ↗</a>'+fav(x)+'</div>';$('detail').showModal();$('detail').scrollTop=0}
 
 let tday='15',timeline=true;
 const color=d=>({'14':'#30566e','15':'#1557df','16':'#007b70','17':'#7545bc'})[d];
@@ -191,8 +212,7 @@ $('timetable').style.setProperty('--dc',color(d));
 $('timetable').innerHTML='<div class="ttBanner"><div><h1>제22회 한국로봇종합학술대회</h1><p>2027. 2. 14 – 17　·　홍천　·　논문 944편 · 주요 강연 · 소셜 프로그램 · 로봇 경진대회</p></div><img alt="" src="'+arts.hero+'"><div class="quick"><button data-mode="cards">그림으로 보기 ↗</button><button data-mode="all">전체 논문 보기 ↗</button></div></div><div class="clockhead"><h2>요일별 시간표</h2><span class="sub">한국 시간 · 세션을 누르면 발표 목록이, 강연을 누르면 요약이 열립니다</span></div><div class="dayrow">'+programDays.map(v=>'<button data-week="'+v+'" aria-pressed="'+(v===d)+'" style="--dc:'+color(v)+'"><strong>'+dow(v)+'</strong><b>2월 '+v+'일</b><small>'+(v==='14'?'로봇 경진대회':allSessions.filter(x=>x.day.endsWith(v)).length+'개 세션 · '+data.filter(x=>x.day.endsWith(v)).length+'편')+'</small></button>').join('')+'</div>'+eventNotes(d)+'<div class="clocktop"><div class="legend"><span><i style="background:#a62052"></i>소셜</span><span><i style="background:#225769"></i>경진대회</span><span><i style="background:#994407"></i>주요 강연</span><span><i style="background:#1d62d7"></i>구두</span><span><i style="background:#028369"></i>포스터</span><span><i style="background:#8045bb"></i>우수논문 후보</span></div><small>학회 시간표 기준 · 방 이름을 누르면 지도 열기</small><div class="quick"><button data-view="matrix" aria-pressed="'+matrix+'">장소별</button><button data-view="time" aria-pressed="'+!matrix+'">시간순</button></div></div>'+body+(d==='14'?'':'<div class="ttnote"><b>종료 시각 확인</b>　포스터는 저자 검색 결과보다 30분 짧게 표시된 학회 시간표를 따랐습니다. '+(d==='17'?'WB1·WD2·WD3의 마지막 구두 발표는 각각 10:48, 15:30, 17:30에 끝나는 것으로 별도 표기돼 있습니다.':'')+'</div>');
 }
 narrow.addEventListener('change',()=>{if(!$('timetable').hidden)schedule();if(!$('venues').hidden)paint()});
-function buildStats(){
- const fields=[
+function researchFields(){return [
  ['AI·학습·로봇 인지','MP4 MP5 TP3 TD2 WD1'],
  ['SLAM·자율 시스템·컴퓨터 비전','TP1 TP2 WC1 ME2'],
  ['제어·인간 로봇 상호작용·조작','MP3 TD1 TC2 WD2 WD3'],
@@ -203,6 +223,9 @@ function buildStats(){
  ['제조·산학 프로젝트','ME1 MA3'],
  ['학부생 논문','WP1'],['우수논문 후보','TA1 TA2']
  ].map(([name,s])=>{let codes=s.split(' '),items=codes.flatMap(code=>groups.get(code));return {name,codes,items,n:items.length}}).sort((a,b)=>b.n-a.n);
+}
+function buildStats(){
+ const fields=researchFields();
  const total=data.length,oral=data.filter(t=>t.kind==='구두'),poster=data.filter(t=>t.kind==='포스터'),aw=data.filter(t=>['TA1','TA2'].includes(t.s));
  const pct=n=>(100*n/total).toFixed(1)+'%',ns=a=>new Set(a.map(t=>t.s)).size;
  const tile=(label,num,sub,view)=>'<a href="#view='+view+'"><span>'+label+'</span><strong>'+num+'</strong><small>'+sub+' ↗</small></a>';
@@ -215,13 +238,15 @@ function buildStats(){
  $('venues').innerHTML='<div class="statsPage"><h1>학술대회 통계</h1><p>2026. 12. 30. 공개 프로그램 기준 · 논문번호별 1편으로 집계했습니다.</p><div class="stTiles">'+tile('전체 논문',total+'편','프로그램 수록','papers')+tile('세션',ns(data)+'개',paperRooms.length+'개 논문 발표장','sessions')+tile('구두발표',oral.length+'편',ns(oral)+'개 세션 · '+pct(oral.length),'oral')+tile('포스터',poster.length+'편',ns(poster)+'개 세션 · '+pct(poster.length),'poster')+tile('우수논문 후보',aw.length+'편','구두발표에 포함','candidates')+'</div><div class="stBody"><section><h2>분야별 논문 수</h2><p>세션명 기준으로 한 번씩 분류했습니다. 학부생과 우수논문 후보는 별도 묶음입니다. 항목을 펼치면 세션별 논문을 볼 수 있습니다.</p><div class="stKey">● 구두　<span>● 포스터</span></div>'+bars+'</section><aside><section><h2>요일별 발표</h2>'+daily+'</section><section><h2>우수논문 후보</h2>'+line('TA1')+line('TA2')+'</section><section><h2>발표장별 논문 수</h2>'+paperRooms.map(r=>'<a class="stLink" href="'+mapURL(r)+'"><span>'+roomName(r)+'</span><b>'+data.filter(t=>t.room===r).length+'편 ↗</b></a>').join('')+'</section></aside></div></div>'
 }
 
+const atlasData=__POINTS__;
+__ATLASJS__
 function render(){
 let terms=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),html='',n=0;
-const mapOpen=mode==='stats'||mode==='map'||mode==='site';
+const mapOpen=mode==='atlas'||mode==='stats'||mode==='map'||mode==='site';
  $('venues').hidden=!mapOpen;
  if(mapOpen){for(const e of document.querySelectorAll('#intro,#timetable,.heading,.tabs,main>.note,#list'))e.hidden=true;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('star').classList.remove('mark');$('saved').textContent=saved.size;
- shown=mode==='map'?data.filter(t=>t.room===vroom):data;$('csv').disabled=mode==='map'&&!shown.length;$('csv').title='발표 CSV 다운로드';mode==='stats'?buildStats():buildMap();return}
+ shown=mode==='map'?data.filter(t=>t.room===vroom):data;$('csv').disabled=mode==='map'&&!shown.length;$('csv').title='발표 CSV 다운로드';mode==='atlas'?buildAtlas():mode==='stats'?buildStats():buildMap();return}
  const isTable=mode==='home'&&!terms.length&&!$('session').value&&grid&&!day&&!$('room').value&&!$('kind').value;
 $('timetable').hidden=!isTable;if(isTable)schedule();$('csv').title=isTable?dow(tday)+' 발표 CSV 다운로드':'검색 결과 CSV 다운로드';
 for(const el of document.querySelectorAll('.heading,.tabs,main>.note,#list'))el.hidden=isTable;
@@ -238,12 +263,12 @@ let x=all[0];
 if((isTable&&!x.day.endsWith(tday))||!x.day.endsWith(day)||['kind','room'].some(k=>$(k).value&&$(k).value!==x[k])||($('session').value&&$('session').value!==s)||mode==='우수'&&!x.name.includes('우수논문후보'))continue;
 const rows=all.filter(t=>(mode!=='lab'||lab.has(t.id))&&(mode!=='star'||saved.has(t.id))&&terms.every(a=>t.index.includes(a)));
 if(!rows.length)continue;n++;shown.push(...rows);
-if(lastDay!==x.day&&!$('session').value){lastDay=x.day;let d=x.day.slice(-2);html+='<div class="dateBreak" style="--dc:'+color(d)+'">2월 '+d+'일 '+dow(d)+'</div>'}
+if(lastDay!==x.day&&!$('session').value){lastDay=x.day;let d=x.day.slice(-2);html+='<button class="dateBreak" data-date="'+d+'" style="--dc:'+color(d)+'">2월 '+d+'일 '+dow(d)+'<span>시간표 보기 →</span></button>'}
 const tag='<span class="tag '+(x.kind==='구두'?'plan':'live')+'">'+x.kind+'발표</span>',name=esc(x.name),room=esc(x.room);
 if(cards){
 html+='<a href="#session='+s+'" class="card" data-code="'+s+'"><div class="thumb"><img alt="" loading="lazy" src="'+arts[s]+'"><span class="rank">'+s+'</span><span class="heart">'+ic('arrow')+'</span></div><div class="info"><div class="row org">'+tag+when(x)+' · <span class="roomTap" data-venue="'+placeId(x.room)+'">'+roomName(x.room)+' ↗</span></div><h3>'+name+'</h3></div><div class="meta"><span>'+x.slot+'</span><span>논문 '+rows.length+'편　›</span></div></a>';continue}
 html+='<section><div class="headrow"><div class="row between"><div>'+tag+'　'+when(x)+'　'+x.slot+'　·　'+mapBtn(x.room)+'</div><a target="_blank" rel="noopener" href="'+esc(x.url)+'">학회 세션 ↗</a></div><h3>'+s+'　'+name+' <span class="count">'+rows.length+'편</span></h3>'+warn(x)+'</div>';
-for(const t of rows)html+='<article class="paper"><div><b class="accent">'+t.id+'</b><span class="sub">'+time(t)+'</span></div><div class="body"><a href="'+paperLink(t.id)+'" class="name" data-paper="'+t.id+'">'+esc(t.title)+'</a><p>'+esc(t.authors)+'</p>'+(t.abs?'<button class="expand" data-paper="'+t.id+'">초록 읽기　＋</button>':'<a class="expand" href="'+esc(t.source)+'" target="_blank" rel="noopener">학회 초록 ↗</a>')+'</div><div class="who"><span class="sub">발표자</span>'+esc(t.who)+'</div>'+fav(t)+'</article>';
+for(const t of rows)html+='<article class="paper"><div><b class="accent">'+t.id+'</b><span class="sub">'+time(t)+'</span></div><div class="body"><a href="'+paperLink(t.id)+'" class="name" data-paper="'+t.id+'">'+esc(t.title)+'</a><p>'+esc(t.authors)+'</p>'+'<button class="expand" data-paper="'+t.id+'">'+(t.translation?'요약 · 한영 초록':'논문 정보')+'　＋</button>'+'</div><div class="who"><span class="sub">발표자</span>'+esc(t.who)+'</div>'+fav(t)+'</article>';
 html+='</section>'}
 $('list').className=cards?'grid':'';
 $('list').innerHTML=html||'<div class="empty">'+(mode==='star'?'하트를 눌러 관심 발표를 저장하세요.':'검색 조건에 맞는 발표가 없습니다.')+'</div>';
@@ -258,7 +283,7 @@ let vroom='다이아몬드',angle=-13,flat=false,zoom=1;
 function mapBtn(r){return '<button class="roomTap" data-venue="'+placeId(r)+'" title="3D 지도에서 위치 보기">'+roomName(r)+' ↗</button>'}
 function mapURL(r){return '#view=map'+(r?'&hall='+placeId(r):'')}
 function siteIndex(){
- return '<div class="directory">'+[['시간표',...programDays.map(d=>['2월 '+d+'일 '+dow(d),'#view=schedule&date=2027-02-'+d])],['발표 찾기',['학술대회 통계','#view=stats'],['전체 세션','#view=sessions'],['전체 논문','#view=papers'],['구두발표','#view=oral'],['포스터발표','#view=poster'],['우수논문 후보','#view=candidates'],['관심 발표','#view=favorites']],['소노캄',...roomsList.slice(0,5).map(r=>['2층 · '+roomName(r),mapURL(r)]),['3층 · '+ballroom,mapURL(ballroom)]],['소노벨 타워 C 1층',...roomsList.filter(r=>places[r][1]===places['라일락I'][1]).map(r=>[roomName(r),mapURL(r)])]].map(([h,...a])=>'<section><h3>'+h+'</h3>'+a.map(([title,url])=>'<a href="'+url+'">'+title+' ↗</a>').join('')+'</section>').join('')+'</div>'
+ return '<div class="directory">'+[['시간표',...programDays.map(d=>['2월 '+d+'일 '+dow(d),'#view=schedule&date=2027-02-'+d])],['발표 찾기',['논문 맵','#view=atlas'],['학술대회 통계','#view=stats'],['전체 세션','#view=sessions'],['전체 논문','#view=papers'],['구두발표','#view=oral'],['포스터발표','#view=poster'],['우수논문 후보','#view=candidates'],['관심 발표','#view=favorites']],['소노캄',...roomsList.slice(0,5).map(r=>['2층 · '+roomName(r),mapURL(r)]),['3층 · '+ballroom,mapURL(ballroom)]],['소노벨 타워 C 1층',...roomsList.filter(r=>places[r][1]===places['라일락I'][1]).map(r=>[roomName(r),mapURL(r)])]].map(([h,...a])=>'<section><h3>'+h+'</h3>'+a.map(([title,url])=>'<a href="'+url+'">'+title+' ↗</a>').join('')+'</section>').join('')+'</div>'
 }
 const venueMedia=__MEDIA__,dimensions=[[646,275,722,330,286],[597,275,632,330,150],[496,214,555,244,124],[582,185,610,226,81],[611,185,639,226,81],[795,348,919,414,116],[692,348,795,414,91],[461,82,653,230,1504],[640,348,692,466,93]];
 let photoMode=false,gl,world,cam,modelKey,markers,failed=false;
@@ -415,13 +440,14 @@ for(let [type,items] of Object.entries(batches)){
  items.forEach(([m,color],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,color)});mesh.receiveShadow=mesh.castShadow=type!=='light';world.add(mesh)
 }
 }
-const modes={stats:'stats',map:'map',site:'site',home:'schedule',cards:'sessions',all:'papers','구두':'oral','포스터':'poster','우수':'candidates',lab:'aprl',star:'favorites'};
+const modes={atlas:'atlas',stats:'stats',map:'map',site:'site',home:'schedule',cards:'sessions',all:'papers','구두':'oral','포스터':'poster','우수':'candidates',lab:'aprl',star:'favorites'};
 const keys=['q','kind','room','session'];
 let activeTalk=null,activePaper='',lastTyped=0,activeHash='',restoring=false;
 history.scrollRestoration='manual';
 function makeHash(paper=activePaper){
  const params=new URLSearchParams();
  params.set('view',modes[mode]);
+ if(mode==='atlas')params.set('focus',atlasID);
  if(mode==='map')params.set('hall',placeId(vroom));
  if(mode==='site'||mode==='map'){if(angle!==-13)params.set('angle',Math.round(angle));if(photoMode)params.set('photo','1');if(flat)params.set('flat','1');if(zoom!==1)params.set('zoom',zoom.toFixed(1))}
  if(mode==='home'){params.set('date','2027-02-'+tday);if(!timeline)params.set('order','time')}
@@ -440,7 +466,7 @@ function savePos(){
 }
 function updateTitle(){
  const x=papers.get(activePaper),s=$('session').value;
- document.title='KRoC 2027 · '+(activeTalk?activeTalk.name:mode==='stats'?'학술대회 통계':mode==='site'?'사이트맵':mode==='map'?roomName(vroom)+' 실내 지도':x?x.id+' '+x.title:s?s+' '+groups.get(s)[0].name:$('q').value?'검색 · '+$('q').value:!$('timetable').hidden?'2월 '+tday+'일 '+dow(tday)+' 시간표':$('count').innerText);
+ document.title='KRoC 2027 · '+(activeTalk?activeTalk.name:mode==='atlas'?'논문 맵 · '+atlasID:mode==='stats'?'학술대회 통계':mode==='site'?'사이트맵':mode==='map'?roomName(vroom)+' 실내 지도':x?x.id+' '+x.title:s?s+' '+groups.get(s)[0].name:$('q').value?'검색 · '+$('q').value:!$('timetable').hidden?'2월 '+tday+'일 '+dow(tday)+' 시간표':$('count').innerText);
 }
 function draw(y=0,d=0){
  restoring=true;
@@ -468,6 +494,7 @@ function restore(){
  lastTyped=0;
  const p=new URLSearchParams(location.hash.slice(1)),st=history.state?.kroc?history.state:{};
  mode=Object.keys(modes).find(k=>modes[k]===p.get('view'))||((p.has('session')||p.has('paper')||p.has('q'))?'all':'home');
+ if(mode==='atlas')atlasID=papers.has(p.get('focus'))?p.get('focus'):defaultFocus;
  vroom=fromId(p.get('hall'))||'다이아몬드';angle=p.has('angle')&&Number.isFinite(+p.get('angle'))?(+p.get('angle'))%360:-13;photoMode=p.get('photo')==='1';flat=p.get('flat')==='1';zoom=Math.min(1.6,Math.max(.7,Number(p.get('zoom'))||1));
  tday=programDays.find(d=>p.get('date')==='2027-02-'+d)||'15';
  day=days.includes(p.get('day'))?p.get('day'):'';
@@ -511,7 +538,7 @@ $('layout').onclick=()=>navigate(()=>{grid=!grid;if(mode==='home')mode='cards'})
 $('q').oninput=e=>{
  if(e.isComposing)return;
  const now=Date.now(),replace=lastTyped&&now-lastTyped<900;
- navigate(()=>{if(['stats','site','map'].includes(mode))mode='all';if($('q').value&&$('session').value)$('session').value=''}, {replace,typing:true});
+ navigate(()=>{if(['atlas','stats','site','map'].includes(mode))mode='all';if($('q').value&&$('session').value)$('session').value=''}, {replace,typing:true});
  lastTyped=now
 };
 $('q').addEventListener('compositionend',()=>{$('q').oninput({})});
@@ -529,6 +556,7 @@ document.addEventListener('click',e=>{
  if(a.display!==undefined){navigate(()=>{photoMode=a.display==='2';flat=a.display==='1'},{keep:true});requestAnimationFrame(()=>document.querySelector('#venues .scene')?.scrollIntoView({block:'start',behavior:'instant'}));return}
  if(a.rotate||a.zoom||b.id==='flat'||b.id==='center'){navigate(()=>{if(a.rotate)angle+=Number(a.rotate);if(a.zoom)zoom=Math.max(.7,Math.min(1.6,Math.round((zoom+.1*Number(a.zoom))*10)/10));if(b.id==='flat')flat=!flat;if(b.id==='center'){angle=-13;zoom=1;flat=false}},{keep:true});return}
  if(a.copy!==undefined){copyHere(b);return}
+ if(a.focus){focusPaper(a.focus);return}
  if(a.mode)go(a.mode);
  if(a.week)navigate(()=>tday=a.week);
  if(a.view)navigate(()=>timeline=a.view==='matrix',{keep:true});
@@ -543,6 +571,6 @@ document.addEventListener('click',e=>{
  if(a.save){let id=a.save;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}
  document.querySelectorAll('[data-save="'+id+'"]').forEach(t=>{t.classList.toggle('mark',saved.has(id));t.setAttribute('aria-pressed',saved.has(id))});$('saved').textContent=saved.size;if(mode==='star'&&!activePaper)render()}
 });
-$('csv').onclick=()=>{const a=[['날짜','유형','세션','세션명','장소','시간표 세션 시간','번호','시작','저자 검색 종료','제목','발표자','저자','논문 화면','관심','세션 원문','키워드','초록','초록 링크'],...shown.map(x=>[x.day,x.kind,x.s,x.name,x.room,x.slot,x.id,x.time,x.end,x.title,x.who,x.authors,location.href.split('#')[0]+paperLink(x.id),saved.has(x.id)?'★':'',x.url,x.kw,x.abs,x.source])];const csv=a.map(row=>row.map(v=>'"'+v.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.download='KRoC2027_'+shown.length+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
+$('csv').onclick=()=>{const a=[['날짜','유형','세션','세션명','장소','시간표 세션 시간','번호','시작','저자 검색 종료','제목','발표자','저자','논문 화면','관심','세션 원문','키워드','초록 원문','초록 링크','원문 언어','초록 번역','한국어 요약','제목 기반 주제'],...shown.map(x=>[x.day,x.kind,x.s,x.name,x.room,x.slot,x.id,x.time,x.end,x.title,x.who,x.authors,location.href.split('#')[0]+paperLink(x.id),saved.has(x.id)?'★':'',x.url,x.kw,x.abs,x.source,x.lang||'',x.translation||'',x.translation?x.brief:'',x.translation?'':x.brief||''])];const csv=a.map(row=>row.map(v=>'"'+v.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.download='KRoC2027_'+shown.length+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
 restore()
 </script></html>
