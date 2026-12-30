@@ -40,6 +40,7 @@ a.race{--accent:#225769;--tint:#e0f2f6}a.social{--accent:#a62052;--tint:#ffe6ef}
 .eventNotes details{margin-top:5px}.eventNotes p{margin:6px 0}
 @media(max-width:1200px){.dayrow small{display:none}.clocktop{flex-wrap:wrap}}
 @media(max-width:520px){.dayrow button{padding:6px 3px;align-items:center}.dayrow b{font-size:14px}.dayrow strong{font-size:13px}.legend{flex-wrap:wrap}.eventNotes{font-size:13px}}
+.talkMeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;background:#fff1d9;color:#843c09;padding:14px;border-radius:10px}.talkMeta button{font-size:15px}.speakers{padding-left:24px;line-height:1.55}.speakers li{margin:9px 0}.speakers li::marker{color:#994407;font-weight:700}
 </style>
 <header class="wrap top"><button class="brand" onclick="home()"><svg viewBox="0 0 36 36" style="stroke:none"><rect x="1" y="1" width="34" height="34" rx="10" fill="#1657ee"/><path d="M9 17h18v9H9zM18 17v-6" fill="none" stroke="white" stroke-width="2.3"/><circle cx="18" cy="9" r="3" fill="#ffd151"/><path d="M14 21v2m8-2v2" stroke="white" stroke-width="2"/></svg>KRoC<b>2027</b><small>논문 탐색</small></button>
 <label class="search"><span data-i="search"></span><input id="q" aria-label="논문 검색" placeholder="제목, 저자, 키워드, 초록 검색" type="search"></label>
@@ -51,7 +52,7 @@ a.race{--accent:#225769;--tint:#e0f2f6}a.social{--accent:#a62052;--tint:#ffe6ef}
 <p class="note">학회 초록 링크 944개 · 파일에 포함된 초록과 키워드 401편 · 초록 검색은 포함된 본문에만 적용됩니다.</p><div id="list"></div>
 <footer class="foot"><b>KRoC 2027　·　제22회 한국로봇종합학술대회</b><p class="note">한국로봇학회 <a href="https://kros.org/Session/SessionView.asp?cNO=105" target="_blank" rel="noopener">시간표</a> 및 공개 초록 기준입니다. 전체 일정은 한국 시간이며 포스터는 세션 공통 시간을 따릅니다. 종료 시각이 다른 세션은 두 값을 모두 표시했습니다. 별도 행사인 KROS RED Awards는 제외했습니다. 관심 목록은 브라우저에 저장됩니다.</p><p>화면 구성 참고 · <a href="https://gisbi-kim.github.io/spatial-ai-2027/">Spatial AI 2027</a>　/　삽화는 세션명과 발표 주제에 맞춰 제작했습니다.</p><a class="quietLab" href="#view=aprl">APRL 논문 모아보기 ↗</a></footer></main>
 <button id="up" class="btn" hidden onclick="scrollTo(0,0)">↑ 맨 위</button>
-<dialog id="detail"><div class="dhead"><b id="number"></b><button data-copy class="tool">주소 복사</button><button aria-label="닫기" onclick="closePaper()" data-i="x"></button></div><div class="dlg" id="body"></div></dialog>
+<dialog id="detail"><div class="dhead"><b id="number"></b><button data-copy class="tool">주소 복사</button><button aria-label="닫기" onclick="closeDetail()" data-i="x"></button></div><div class="dlg" id="body"></div></dialog>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -130,6 +131,42 @@ const talks=[
  ['17','10:00~10:30','초청강연 9','안혜민','포항공과대학교','범용적 로봇을 위한 파운데이션 모델은 언제까지 완성될 수 있을까?'],
  ['17','11:00~12:00','특별강연','김명한','케이엔알시스템','대형 휴머노이드의 설계와 제어 공연 연출에서 중량물 작업까지']
 ].map(([day,slot,kind,speaker,org,name])=>({day,slot,kind,speaker,org,name,room:ballroom}));
+const talkInfo={
+ '기조강연 1':['keynote1',340,'휴머노이드가 균형을 잡고 복잡한 동작을 수행하려면 어떤 구동 기술이 필요할까요? 로보티즈의 액추에이터 개발 경험을 바탕으로 강화학습으로 익힌 동작을 실제 로봇에 옮기는 과정과 이동·조작·인지를 통합하는 과제를 살펴봅니다.'],
+ '기조강연 2':['keynote2',340,'사람 손에 이끌려 움직이거나 다른 로봇과 짐을 나르는 순간, 로봇과 주변 환경은 어떻게 에너지를 주고받을까요? 에너지 흐름과 수동성의 관점에서 접촉을 해석하고, 미세한 오차에도 민감한 정밀 조립에 AI를 활용할 가능성을 짚습니다.'],
+ '초청강연 1':['invited1',342,'애니메이션 속 캐릭터의 움직임에서 우리는 어떻게 감정과 의도를 읽을까요? 사람이 로봇을 원격으로 조종하는 과정을 연기에 빗대어, 실제 환경에서 반응하는 로봇의 움직임에 생동감을 부여하는 방법을 소개합니다.'],
+ '초청강연 2':['invited2',342,'고령화와 인력 부족, 작업장 안전 문제를 해결하기 위해 현대자동차 로보틱스랩이 개발한 웨어러블 로봇과 이동 플랫폼, 조작 로봇을 소개합니다. 하드웨어와 소프트웨어를 통합해 양산 제품과 서비스로 이어가는 과정을 살펴봅니다.'],
+ '초청강연 3':['invited3',342,'끝부분이 휘는 수술 도구를 손으로 조작할 때 어떤 방식이 직관적일까요? 원격조작형과 손에 쥐는 수술 기구를 예로 들어, 처음 사용할 때와 숙련된 뒤의 조작 성능을 함께 평가하는 설계 방법을 설명합니다.'],
+ '초청강연 4':['invited4',342,'형상기억합금으로 만든 가느다란 코일 실을 직조하면 옷감 자체가 수축해 힘을 낼 수 있습니다. 이 근육옷감을 활용한 근력 보조 슈트의 설계와 현장 적용 사례를 통해 일상복처럼 입을 수 있는 로봇의 가능성을 살펴봅니다.'],
+ '초청강연 5':['invited5',342,'공장 밖에서 사람과 협력하는 로봇은 상대방의 의도와 주변 상황을 어떻게 파악해야 할까요? 사람의 행동을 읽고 맥락에 맞게 반응하는 상호작용 능력을 중심으로 생활 공간에서 필요한 AI 연구 과제를 소개합니다.'],
+ '초청강연 6':['invited6',342,'LG CNS가 제조·물류·서비스 현장에 휴머노이드와 피지컬 AI를 도입한 사례를 소개합니다. 현장에서 요구하는 기능과 실제 검증된 기술을 비교하고, 로봇을 더 널리 쓰기 위해 먼저 해결할 과제를 짚습니다.'],
+ '초청강연 7':['invited7',342,'구동기와 동력 전달 장치, 전자회로부터 직접 만들면 로봇 전체의 설계에서 무엇이 보일까요? 이족 로봇 Mercury와 사족 로봇 MIT Mini Cheetah를 사례로 기계 설계와 제어를 통합하는 과정과 휴머노이드 하드웨어의 한계를 살펴봅니다.'],
+ '초청강연 8':['invited8',342,'생물의 몸은 형태와 소재의 특성만으로도 환경 변화에 적응합니다. 생물의 움직임을 응용한 이동 로봇과 물체 모양에 맞춰 변형되는 그리퍼를 통해 기계 구조가 감지와 제어를 어떻게 돕는지 설명합니다.'],
+ '초청강연 9':['invited9',342,'다양한 환경에서 여러 작업을 수행할 로봇을 만들려면 어떤 모델이 필요할까요? 시각·언어·행동 모델, 월드 모델, 에이전트 기반 제어를 비교하고 실제 사용 환경에서 드러나는 한계와 연구 방향을 논의합니다.'],
+ '특별강연':['special',341,'공연 무대에서 관객을 만나는 대형 로봇과 산업 현장에서 무거운 물체를 옮기는 로봇은 설계 조건이 어떻게 다를까요? 여섯 연사가 사업 기획부터 무대 연출, 기계 설계, 동작 제어와 산업 응용까지 50분 동안 이어서 발표합니다.']
+};
+const specialProgram=[
+ ['김명한','케이엔알시스템','공연용 대형 로봇 사업의 추진 단계'],
+ ['최강덕','무주군청','공연 로봇을 기획한 배경'],
+ ['정정필','오트','무대 연출과 로봇 디자인'],
+ ['문정환','케이엔알시스템','기계 설계와 안정성 분석'],
+ ['신현민','케이엔알시스템','휴머노이드의 동작 생성과 제어'],
+ ['류성무','케이엔알시스템','슈퍼 휴머노이드를 활용한 중량물 운반']
+];
+for(const x of talks)[x.id,x.page,x.summary]=talkInfo[x.kind];
+function talkLink(x){
+ return `#view=schedule&date=2027-02-${x.day}&talk=${x.id}`;
+}
+function showTalk(x){
+ $('number').textContent=x.kind+' · 2월 '+x.day+'일 ('+dow(x.day)+')';
+ $('body').innerHTML=`<h2>${esc(x.name)}</h2>
+ <p><b>${esc(x.speaker)}${x.id==='special'?' 외 5명':''}</b> · ${x.id==='special'?'케이엔알시스템, 무주군청, 오트':esc(x.org)}</p>
+ <div class="talkMeta"><strong>${x.slot.replace('~','–')} (KST)</strong><button class="roomTap" data-venue="grandballroom">소노캄 3층 그랜드볼룸 ↗</button></div>
+ <h3>강연 요약</h3><p>${esc(x.summary)}</p>
+ ${x.id==='special'?'<h3>발표 순서(안)</h3><ol class="speakers">'+specialProgram.map(([who,org,topic])=>`<li><b>${who}</b> · ${org}<br>${topic}</li>`).join('')+'</ol>':''}
+ <div class="links"><a class="btn" target="_blank" rel="noopener" href="${official(x.page)}">학회 원문 및 연사 약력 ↗</a></div>`;
+ $('detail').showModal();
+}
 const social=[
  ['15','18:30~20:00','기업 Networking Night','후원 기업 소개와 교류'],
  ['16','18:00~20:00','만찬 (Banquet)','학회 성과 · 차기 대회 · 신진연구자 소개'],
@@ -170,9 +207,8 @@ const marks=[...new Set(rows.flatMap(x=>[start(x),end(x)]))].sort((a,b)=>a-b);
 
 function slot(x,pos=''){
 if(x.room===ballroom||x.room===raceRoom){
- const page=x.page||{'기조강연':340,'특별강연':341,'초청강연':342}[x.kind.split(' ')[0]];
- const url=official(page);
- return `<a class="slot ${x.css||'talk'}" style="${pos}" href="${url}" target="_blank" rel="noopener" title="학회 프로그램 안내 열기"><span class="tim"><b>${x.kind} ↗</b> ${x.slot.replace('~','–')}</span><span class="topic">${x.speaker?esc(x.speaker)+' · ':''}${esc(x.name)}</span><span class="venue">${esc(x.org)}${matrix||x.room!==ballroom?'':' · <span class="roomTap" data-venue="grandballroom">소노캄 3층 그랜드볼룸 ↗</span>'}</span></a>`;
+ const attrs=x.id?`href="${talkLink(x)}" data-talk="${x.id}" aria-haspopup="dialog"`:`href="${official(x.page)}" target="_blank" rel="noopener" title="학회 프로그램 안내 열기"`;
+ return `<a class="slot ${x.css||'talk'}" style="${pos}" ${attrs}><span class="tim"><b>${x.kind}${x.id?'':' ↗'}</b> ${x.slot.replace('~','–')}</span><span class="topic">${x.speaker?esc(x.speaker)+' · ':''}${esc(x.name)}</span><span class="venue">${esc(x.org)}${matrix||x.room!==ballroom?'':' · <span class="roomTap" data-venue="grandballroom">소노캄 3층 그랜드볼룸 ↗</span>'}</span></a>`;
 }
 let label=x.s+' '+x.slot+' '+x.room+' '+x.name,cat=x.kind==='포스터'?'poster':x.name.includes('우수논문후보')?'best':'';
 return '<a href="#session='+x.s+'" class="slot '+cat+'" data-code="'+x.s+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" style="'+pos+'"><span class="tim"><b>'+x.s+'</b> '+x.slot.replace('~','–')+'</span><span class="topic">'+esc(matrix?(short[x.s]||x.name):x.name)+'</span><span class="venue">'+(matrix?'':'<span class="roomTap" data-venue="'+placeId(x.room)+'">'+roomName(x.room)+' ↗</span> · '+x.kind+' · ')+groups.get(x.s).length+'편'+'</span></a>'}
@@ -189,7 +225,7 @@ else inside+=rooms.map((r,k)=>'<div class="block" style="grid-column:'+(k+2)+';g
 body='<div class="matrix" style="grid-template-columns:65px '+(rooms.length===1?'1fr':'minmax(0,1.65fr) repeat('+(rooms.length-1)+',minmax(0,1fr))')+';grid-template-rows:36px '+sizes.join(' ')+' 26px">'+head+inside+rows.map(x=>slot(x,'grid-row:'+(marks.indexOf(start(x))+2)+'/'+(marks.indexOf(end(x))+2)+';grid-column:'+(rooms.indexOf(x.room)+2))).join('')+'<div class="hourlabel" style="grid-column:1;grid-row:'+(marks.length+1)+'">'+at(marks.at(-1))+'</div></div>';
 }else body='<div class="agendaMode">'+marks.filter(m=>rows.some(x=>start(x)===m)).map(m=>'<div class="agroup"><strong>'+at(m)+'</strong><div>'+rows.filter(x=>start(x)===m).map(x=>slot(x)).join('')+'</div></div>').join('')+'</div>';
 $('timetable').style.setProperty('--dc',color(d));
-$('timetable').innerHTML='<div class="ttBanner"><div><h1>제22회 한국로봇종합학술대회</h1><p>2027. 2. 14 – 17　·　홍천　·　논문 944편 · 주요 강연 · 소셜 프로그램 · 로봇 경진대회</p></div><img alt="" src="'+arts.hero+'"><div class="quick"><button data-mode="cards">그림으로 보기 ↗</button><button data-mode="all">전체 논문 보기 ↗</button></div></div><div class="clockhead"><h2>요일별 시간표</h2><span class="sub">한국 시간 · 세션은 발표 목록으로, 강연은 학회 안내로 연결됩니다</span></div><div class="dayrow">'+programDays.map(v=>'<button data-week="'+v+'" aria-pressed="'+(v===d)+'" style="--dc:'+color(v)+'"><strong>'+dow(v)+'</strong><b>2월 '+v+'일</b><small>'+(v==='14'?'로봇 경진대회':allSessions.filter(x=>x.day.endsWith(v)).length+'개 세션 · '+data.filter(x=>x.day.endsWith(v)).length+'편')+'</small></button>').join('')+'</div>'+eventNotes(d)+'<div class="clocktop"><div class="legend"><span><i style="background:#a62052"></i>소셜</span><span><i style="background:#225769"></i>경진대회</span><span><i style="background:#994407"></i>주요 강연</span><span><i style="background:#1d62d7"></i>구두</span><span><i style="background:#028369"></i>포스터</span><span><i style="background:#8045bb"></i>우수논문 후보</span></div><small>학회 시간표 기준 · 방 이름을 누르면 지도 열기</small><div class="quick"><button data-view="matrix" aria-pressed="'+matrix+'">장소별</button><button data-view="time" aria-pressed="'+!matrix+'">시간순</button></div></div>'+body+(d==='14'?'':'<div class="ttnote"><b>종료 시각 확인</b>　포스터는 저자 검색 결과보다 30분 짧게 표시된 학회 시간표를 따랐습니다. '+(d==='17'?'WB1·WD2·WD3의 마지막 구두 발표는 각각 10:48, 15:30, 17:30에 끝나는 것으로 별도 표기돼 있습니다.':'')+'</div>');
+$('timetable').innerHTML='<div class="ttBanner"><div><h1>제22회 한국로봇종합학술대회</h1><p>2027. 2. 14 – 17　·　홍천　·　논문 944편 · 주요 강연 · 소셜 프로그램 · 로봇 경진대회</p></div><img alt="" src="'+arts.hero+'"><div class="quick"><button data-mode="cards">그림으로 보기 ↗</button><button data-mode="all">전체 논문 보기 ↗</button></div></div><div class="clockhead"><h2>요일별 시간표</h2><span class="sub">한국 시간 · 세션을 누르면 발표 목록이, 강연을 누르면 요약이 열립니다</span></div><div class="dayrow">'+programDays.map(v=>'<button data-week="'+v+'" aria-pressed="'+(v===d)+'" style="--dc:'+color(v)+'"><strong>'+dow(v)+'</strong><b>2월 '+v+'일</b><small>'+(v==='14'?'로봇 경진대회':allSessions.filter(x=>x.day.endsWith(v)).length+'개 세션 · '+data.filter(x=>x.day.endsWith(v)).length+'편')+'</small></button>').join('')+'</div>'+eventNotes(d)+'<div class="clocktop"><div class="legend"><span><i style="background:#a62052"></i>소셜</span><span><i style="background:#225769"></i>경진대회</span><span><i style="background:#994407"></i>주요 강연</span><span><i style="background:#1d62d7"></i>구두</span><span><i style="background:#028369"></i>포스터</span><span><i style="background:#8045bb"></i>우수논문 후보</span></div><small>학회 시간표 기준 · 방 이름을 누르면 지도 열기</small><div class="quick"><button data-view="matrix" aria-pressed="'+matrix+'">장소별</button><button data-view="time" aria-pressed="'+!matrix+'">시간순</button></div></div>'+body+(d==='14'?'':'<div class="ttnote"><b>종료 시각 확인</b>　포스터는 저자 검색 결과보다 30분 짧게 표시된 학회 시간표를 따랐습니다. '+(d==='17'?'WB1·WD2·WD3의 마지막 구두 발표는 각각 10:48, 15:30, 17:30에 끝나는 것으로 별도 표기돼 있습니다.':'')+'</div>');
 }
 narrow.addEventListener('change',()=>{if(!$('timetable').hidden)schedule();if(!$('venues').hidden)paint()});
 function buildStats(){
@@ -271,7 +307,7 @@ const planImage=()=>venueMedia[isGrand()?11:isC()?9:8];
 function buildMap(){
  const overview=mode==='site',lilac=isC(),building=overview?'홍천 비발디파크':places[vroom][1],a=allSessions.filter(x=>x.room===vroom);
  const tabs=[['','단지 배치'],['다이아몬드','소노캄 2층'],[ballroom,'소노캄 3층'],['라일락I','소노벨 타워 C 1층']];
- const cards=isGrand()?hallEvents.map(x=>`<a href="#view=schedule&date=2027-02-${x.day}"><small>2.${x.day} (${dow(x.day)}) · ${x.slot} · ${x.kind}</small>${x.speaker?esc(x.speaker)+' · ':''}${esc(x.name)}</a>`).join(''):a.map(x=>'<a href="#session='+x.s+'" data-code="'+x.s+'"><small>'+when(x)+'　'+x.slot+'　·　'+x.s+'</small>'+esc(x.name)+'</a>').join('');
+ const cards=isGrand()?hallEvents.map(x=>`<a href="${x.id?talkLink(x):'#view=schedule&date=2027-02-'+x.day}" ${x.id?'data-talk="'+x.id+'" aria-haspopup="dialog"':''}><small>2.${x.day} (${dow(x.day)}) · ${x.slot} · ${x.kind}</small>${x.speaker?esc(x.speaker)+' · ':''}${esc(x.name)}</a>`).join(''):a.map(x=>'<a href="#session='+x.s+'" data-code="'+x.s+'"><small>'+when(x)+'　'+x.slot+'　·　'+x.s+'</small>'+esc(x.name)+'</a>').join('');
  const tools=overview?'':'<div class="mapTools"><strong>'+building+'</strong><div class="mapButtons">'+(!photoMode&&!flat&&!failed?'<button data-rotate="-20" aria-label="왼쪽 회전">↶</button><button data-rotate="20" aria-label="오른쪽 회전">↷</button><button data-zoom="-1" aria-label="축소">−</button><button data-zoom="1" aria-label="확대">＋</button><button id="center">초기화</button>':'')+['3D','공식 도면','실제 사진'].map((t,i)=>'<button data-display="'+i+'" class="'+((photoMode?2:flat?1:0)===i?'active':'')+'">'+t+'</button>').join('')+'</div></div>';
  const sources='<div class="mapSources">자료　<a target="_blank" rel="noopener" href="https://www.sonohotelsresorts.com/complex_vp/guidemap">공식 단지 지도 ↗</a><a target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/SCPPR.SCPPR000.dp/dmparse.dm?localCode=1&resortCode=1">소노호텔앤리조트 행사장 도면·사진 ↗</a></div>';
  $('venues').innerHTML='<div class="mapTitle"><h1>'+(overview?'사이트맵':'3D 실내 지도')+'</h1><span class="sub">강원 홍천군 서면 한치골길 262　·　비발디파크</span></div><div class="levels">'+tabs.map(([r,n],i)=>'<button data-venue="'+placeId(r)+'" class="'+((overview?0:lilac?3:isGrand()?2:1)===i?'on':'')+'">'+n+'</button>').join('')+'</div><div class="miniRooms">'+roomsList.map(r=>'<button data-venue="'+placeId(r)+'" class="'+(!overview&&r===vroom?'on':'')+'">'+roomName(r)+'</button>').join('')+'</div><div class="mapColumns"><div class="scene">'+tools+'<div id="model"></div><div class="mapCaption">'+(overview?'공식 배치를 참고한 AI 조감도 · 실제 항공사진과 차이가 있습니다. 건물을 눌러 실내로 이동하세요.':photoMode?roomName(vroom)+' · 소노호텔앤리조트 제공 사진 · 행사 당일 좌석 배치는 달라질 수 있습니다.':flat?'공식 층별 도면 · '+roomName(vroom)+' '+(isGrand()?'1·2':vroom==='로즈I'?4:lilac?hallIndex()-3:hallIndex()+1)+'번　<a style="color:#74ffe8" target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/cimage/we/Mice/conference/'+(isGrand()?1666:lilac?1663:1671)+'">전체 도면 ↗</a>':failed?'3D를 지원하지 않는 환경입니다. 공식 도면으로 표시합니다.':'좌우 드래그로 회전 · 발표장 이름으로 선택 · 공식 도면을 바탕으로 재구성한 모형으로 가구와 마감은 예시입니다.')+'</div></div><aside class="mapAside">'+(overview?'<span class="tag plan">행사장 2곳 · 발표장 9개</span><h2>비발디파크</h2><h3>소노캄 · 2층</h3><p>다이아몬드, 루비 Ⅰ·Ⅱ, 사파이어 Ⅰ·Ⅱ</p><button class="btn" data-venue="diamond">2층 실내 보기 →</button><h3>소노캄 · 3층</h3><button class="btn" data-venue="grandballroom">그랜드볼룸 보기 →</button><h3>소노벨 · 타워 C 1층</h3><p>라일락 Ⅰ·Ⅱ, 로즈 Ⅰ</p><button class="btn" data-venue="lilac1">타워 C 실내 보기 →</button><h3>로봇 경진대회</h3>'+raceGuide()+'<a class="btn" href="#view=schedule&date=2027-02-14">경진대회 첫날 보기 →</a>':'<span class="tag live">'+building+'　·　'+dimensions[hallIndex()][4]+' m²</span><h2>'+roomName(vroom)+'</h2><p>'+places[vroom][2]+'</p><button class="miniPhoto" data-display="'+(photoMode?1:2)+'"><img src="'+(photoMode?planImage():roomPhoto())+'"><span>'+(photoMode?'공식 도면':'실제 사진')+' 확대 ↗</span></button><h3>'+(isGrand()?'강연·소셜 프로그램 · '+hallEvents.length+'건':'이 방의 세션 · '+a.length+'개')+'</h3><div class="scheduleLinks">'+cards+'</div>'+(!a.length?'':'<a href="#view=papers&room='+encodeURIComponent(vroom)+'" class="btn">이 방의 논문 '+data.filter(t=>t.room===vroom).length+'편 보기 →</a>'))+'</aside></div>'+sources+(overview?'<h2>페이지 바로가기</h2>'+siteIndex():'');
@@ -418,7 +454,7 @@ for(let [type,items] of Object.entries(batches)){
 }
 const modes={stats:'stats',map:'map',site:'site',home:'schedule',cards:'sessions',all:'papers','구두':'oral','포스터':'poster','우수':'candidates',lab:'aprl',star:'favorites'};
 const keys=['q','kind','room','session'];
-let activePaper='',lastTyped=0,activeHash='',restoring=false;
+let activeTalk=null,activePaper='',lastTyped=0,activeHash='',restoring=false;
 history.scrollRestoration='manual';
 function makeHash(paper=activePaper){
  const params=new URLSearchParams();
@@ -431,6 +467,7 @@ function makeHash(paper=activePaper){
  if(mode==='cards'&&slide)params.set('banner',slide+1);
  for(let k of keys)if($(k).value)params.set(k,$(k).value);
  if(paper)params.set('paper',paper);
+ else if(activeTalk)params.set('talk',activeTalk.id);
  return '#'+params
 }
 function savePos(){
@@ -440,15 +477,16 @@ function savePos(){
 }
 function updateTitle(){
  const x=papers.get(activePaper),s=$('session').value;
- document.title='KRoC 2027 · '+(mode==='stats'?'학술대회 통계':mode==='site'?'사이트맵':mode==='map'?roomName(vroom)+' 실내 지도':x?x.id+' '+x.title:s?s+' '+groups.get(s)[0].name:$('q').value?'검색 · '+$('q').value:!$('timetable').hidden?'2월 '+tday+'일 '+dow(tday)+' 시간표':$('count').innerText);
+ document.title='KRoC 2027 · '+(activeTalk?activeTalk.name:mode==='stats'?'학술대회 통계':mode==='site'?'사이트맵':mode==='map'?roomName(vroom)+' 실내 지도':x?x.id+' '+x.title:s?s+' '+groups.get(s)[0].name:$('q').value?'검색 · '+$('q').value:!$('timetable').hidden?'2월 '+tday+'일 '+dow(tday)+' 시간표':$('count').innerText);
 }
 function draw(y=0,d=0){
  restoring=true;
- if(!activePaper&&$('detail').open)$('detail').close();
+ if(!activeTalk&&!activePaper&&$('detail').open)$('detail').close();
  hero();render();
  const s=$('session').value;
  if(s)$('list').insertAdjacentHTML('afterbegin','<button id="back" class="btn goBack">← '+(history.state?.origin==='schedule'?dow(groups.get(s)[0].day.slice(-2))+' 시간표로 돌아가기':history.state?.origin==='map'?'지도':history.state?.origin?'이전 목록으로 돌아가기':'해당 요일 시간표 보기')+'</button>');
- if(activePaper){show(activePaper);$('detail').scrollTop=d}
+ if(activeTalk){showTalk(activeTalk);$('detail').scrollTop=d}
+ else if(activePaper){show(activePaper);$('detail').scrollTop=d}
  scrollTo(0,y);updateTitle();restoring=false;savePos()
 }
 function navigate(edit,opts={}){
@@ -475,6 +513,8 @@ function restore(){
  grid=p.has('layout')?p.get('layout')==='grid':mode==='home'||mode==='cards';
  for(let k of keys){let value=p.get(k)||'';if(k!=='q'&&![...$(k).options].some(o=>o.value===value))value='';$(k).value=value}
  activePaper=papers.has(p.get('paper'))?p.get('paper'):'';
+ activeTalk=activePaper?null:talks.find(x=>x.id===p.get('talk'));
+ if(activeTalk&&mode==='home')tday=activeTalk.day;
  if(activePaper&&!p.has('view')&&!$('session').value)$('session').value=papers.get(activePaper).s;
  if($('session').value)grid=false;
  activeHash=makeHash();history.replaceState({...st,kroc:true},'',activeHash);
@@ -484,15 +524,15 @@ window.addEventListener('popstate',restore);
 window.addEventListener('hashchange',()=>{if(location.hash!==activeHash)restore()});
 window.addEventListener('scroll',savePos,{passive:true});
 $('detail').addEventListener('scroll',savePos,{passive:true});
-function clear(){day='';activePaper='';slide=0;for(const k of keys)$(k).value=''}
+function clear(){activeTalk=null;day='';activePaper='';slide=0;for(const k of keys)$(k).value=''}
 function setMode(m){photoMode=false;clear();if(m==='site'||m==='map'){angle=-13;zoom=1;flat=false;vroom='다이아몬드'}mode=m;grid=m==='home'||m==='cards';if(['구두','포스터'].includes(m))$('kind').value=m}
 function go(m){navigate(()=>setMode(m))}
 function home(){navigate(()=>{setMode('home');tday='15';timeline=true})}
 function openSession(s){navigate(()=>{const d=groups.get(s)[0].day.slice(-2);setMode('all');tday=d;$('session').value=s},{session:true})}
-function closePaper(){
- if(!activePaper)return;
+function closeDetail(){
+ if(!activePaper&&!activeTalk)return;
  if(history.state?.fromPaper)history.back();
- else navigate(()=>activePaper='',{replace:true,keep:true})
+ else navigate(()=>{activePaper='';activeTalk=null},{replace:true,keep:true})
 }
 function paperLink(id){return '#session='+papers.get(id).s+'&paper='+id}
 async function copyHere(button){
@@ -500,8 +540,8 @@ async function copyHere(button){
  try{await navigator.clipboard.writeText(link);const text=button.innerHTML;button.textContent='복사 완료';setTimeout(()=>button.innerHTML=text,1300)}
  catch{prompt('현재 화면 주소',link)}
 }
-$('detail').addEventListener('cancel',e=>{e.preventDefault();closePaper()});
-$('detail').onclick=e=>{if(e.target===$('detail'))closePaper()};
+$('detail').addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
+$('detail').onclick=e=>{if(e.target===$('detail'))closeDetail()};
 $('star').onclick=()=>go(mode==='star'?'home':'star');
 $('clear').onclick=home;
 $('layout').onclick=()=>navigate(()=>{grid=!grid;if(mode==='home')mode='cards'});
@@ -520,8 +560,9 @@ for(const k of ['kind','room','session'])$(k).onchange=()=>{
 };
 document.addEventListener('click',e=>{
  const venue=e.target.closest('[data-venue]');if(venue){e.preventDefault();visitRoom(venue.dataset.venue);return}
- const b=e.target.closest('button,polygon[data-venue],a[data-paper],a[data-code]');if(!b)return;const a=b.dataset;
+ const b=e.target.closest('button,polygon[data-venue],a[data-talk],a[data-paper],a[data-code]');if(!b)return;const a=b.dataset;
  if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()}
+ if(a.talk){navigate(()=>activeTalk=talks.find(x=>x.id===a.talk),{paper:true,keep:true});return}
  if(a.display!==undefined){navigate(()=>{photoMode=a.display==='2';flat=a.display==='1'},{keep:true});requestAnimationFrame(()=>document.querySelector('#venues .scene')?.scrollIntoView({block:'start',behavior:'instant'}));return}
  if(a.rotate||a.zoom||b.id==='flat'||b.id==='center'){navigate(()=>{if(a.rotate)angle+=Number(a.rotate);if(a.zoom)zoom=Math.max(.7,Math.min(1.6,Math.round((zoom+.1*Number(a.zoom))*10)/10));if(b.id==='flat')flat=!flat;if(b.id==='center'){angle=-13;zoom=1;flat=false}},{keep:true});return}
  if(a.copy!==undefined){copyHere(b);return}
