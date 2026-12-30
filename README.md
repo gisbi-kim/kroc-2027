@@ -8,6 +8,8 @@
 
 [소노캄 3층 그랜드볼룸](https://gisbi-kim.github.io/kroc-2027/#view=map&hall=grandballroom)은 학회 안내에 따라 공식 도면의 Ⅰ·Ⅱ를 한 장소로 표시합니다. 3D 모형은 강연장과 인근 통로를 재구성했으며 좌석은 예시입니다.
 
+2월 14~17일 시간표의 [경진대회](https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260603&CpPage=378)와 [소셜 프로그램](https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260604&CpPage=381)은 src/index.html의 races, social에서 관리합니다. 시각 미공개 행사는 eventNotes에서 안내합니다. 특별세션은 학회 구두발표 목록에 포함되어 별도로 집계하지 않습니다. 지도에는 배정 세션이 없는 로즈 Ⅰ도 표시합니다.
+
 ## 편집과 배포
 
 Python 3.10 이상에서 추가 패키지 없이 빌드할 수 있습니다.
