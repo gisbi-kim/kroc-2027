@@ -1,5 +1,6 @@
 const defaultFocus='TP1-32';
 let atlasID=defaultFocus,atlasAuthors=false,atlasObserver;
+const atlasExtent=[0,1].map(axis=>2*Math.max(...Object.values(atlasData).map(row=>Math.abs(row[axis]))));
 const atlasView={zoom:1,x:0,y:0,query:'',field:-1};
 const atlasColors=['#1966d8','#078579','#dd7222','#8555d2','#c54278','#1384a2','#767b13','#744230','#636f87','#b82d39'];
 function focusPaper(id){
@@ -22,7 +23,7 @@ function buildAtlas(){
  const byID=new Map(dots.map(d=>[d.id,d]));
  const matchSet=new Set(),nearIDs=new Set(nearest.map(n=>n[0]));
  $('venues').innerHTML=`<div class="atlasTitle"><div><h1>논문 맵</h1>
- <p>논문 ${data.length}편 · 점을 선택하면 관련 논문과 저자를 볼 수 있습니다.</p></div>
+ <p>논문 ${data.length}편 · 13개 군집 · 점을 선택하면 관련 논문과 저자를 볼 수 있습니다.</p></div>
  <div class="atlasMeta">제목 + 초록 ${fullCount}편　·　제목만 ${data.length-fullCount}편</div></div>
  <div class="atlasSplit"><section class="atlasChart">
  <div class="atlasTools"><input id="atlasQuery" type="search" placeholder="번호, 제목, 저자 검색" aria-label="지도에서 논문 찾기" value="${esc(v.query)}">
@@ -31,7 +32,7 @@ function buildAtlas(){
  <div class="atlasSearch" id="atlasSearch"></div>
  <div class="atlasPlot"><canvas id="atlasCanvas" aria-label="논문 임베딩 지도. 위 검색창에서 키보드로 논문을 선택할 수 있습니다."></canvas><div hidden id="atlasTip" class="atlasTip"></div></div>
  <div class="atlasLegend">${fields.map((f,i)=>`<button data-field="${i}"><i style="background:${atlasColors[i]}"></i>${esc(f.name)}</button>`).join('')}</div>
- <div class="atlasHint"><b id="atlasCount"></b> · 색은 세션 분야, 선은 선택 논문과 유사한 5편입니다.<br>휠로 확대하고 드래그로 이동하세요. 휴대폰에서는 ＋, − 버튼을 사용하세요.</div>
+ <div class="atlasHint"><b id="atlasCount"></b> · 점의 색은 세션 분야, 그룹은 주제 유사도를 나타냅니다. 선은 유사 논문 5편을 연결합니다.<br>휠로 확대하고 드래그로 이동하세요. 휴대폰에서는 ＋, − 버튼을 사용하세요.</div>
  </section>
  <aside class="atlasAside"><div class="atlasMain"><div class="atlasMeta">${sel.id}　·　${sel.kind}　·　${sel.translation?'제목 + 초록':'제목만 사용'}</div>
  <h2>${esc(sel.title)}</h2><p>${esc(sel.authors)}</p>
@@ -41,7 +42,7 @@ function buildAtlas(){
  <div id="atlasResults"></div></aside></div>
  <details class="atlasFoot"><summary>유사도와 지도는 어떻게 계산했나요?</summary>
  논문 제목과 학회 초록 원문을 이어 붙여 Qwen3-Embedding-0.6B로 1,024차원 벡터를 만들었습니다. 초록을 확보하지 못했거나 본문이 너무 짧은 경우 제목만 사용했습니다. 번역과 요약은 계산에 넣지 않았습니다.<br>
- 순위는 원본 벡터의 코사인 유사도 순입니다. 2D 위치는 t-SNE로 계산해 화면 거리와 순위가 다를 수 있습니다. 분야와 검색은 점의 강조에만 적용하며 순위는 전체 논문에서 계산합니다.<br>
+ 순위는 원본 벡터의 코사인 유사도 순입니다. 주변 논문 12편과의 연결을 바탕으로 Leiden 알고리즘이 찾은 13개 군집을 t-SNE에 반영했습니다. 군집 사이를 넓히고 점의 겹침을 줄여 화면 거리와 순위가 다를 수 있습니다. 분야와 검색은 점의 강조에만 적용하며 순위는 전체 논문에서 계산합니다.<br>
  저자는 선택한 논문의 저자명을 제외하고 각 이름의 최고 유사도 논문으로 정렬합니다. 동명이인은 구분하지 못하며 같은 점수는 프로그램 순서로 표시합니다.</details>`;
  function ranking(){
   $('nearPapers').setAttribute('aria-pressed',!atlasAuthors);$('nearAuthors').setAttribute('aria-pressed',atlasAuthors);
@@ -62,8 +63,9 @@ function buildAtlas(){
   w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
   const ratio=Math.min(2,devicePixelRatio||1);
   canvas.width=w*ratio;canvas.height=h*ratio;ctx.scale(ratio,ratio);
-  scale=Math.min((w-40)/80,(h-40)/98)*v.zoom;
-  const radius=Math.min(6,(w<500?2.8:3.7)*Math.pow(v.zoom,.24));
+  const fit=Math.min((w-38)/atlasExtent[0],(h-45)/atlasExtent[1]);
+  scale=fit*v.zoom;
+  const radius=Math.min(6,Math.min(4.2,fit*.60)*Math.pow(v.zoom,.4));
   function circle(d,r,fill,stroke,sw=1){
    ctx.beginPath();ctx.arc(...xy(d),r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();
    if(stroke){ctx.lineWidth=sw;ctx.strokeStyle=stroke;ctx.stroke()}

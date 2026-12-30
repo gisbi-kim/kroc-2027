@@ -16,16 +16,16 @@
 
 - [Qwen3-Embedding-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF)로 계산한 1,024차원 단위 벡터를 사용합니다. 코사인 유사도 순으로 본인을 제외한 5편을 표시합니다. 같은 점수는 원래 수록 순서로 정렬합니다.
 - 관련 저자는 선택 논문의 저자명을 제외하고 이름별 최고 유사도 논문을 기준으로 선정합니다. 동명이인과 표기 차이를 구분하는 식별자는 없습니다.
-- 2D 좌표는 t-SNE(perplexity 28, seed 27)로 투영했습니다. 화면에서의 거리는 유사도 순위와 다를 수 있습니다. 색은 통계 화면과 같은 세션 분류를 사용합니다.
+- 2D 좌표는 전체 임베딩의 t-SNE 초기 배치에서 시작합니다. layout.py에서 논문별 코사인 유사도 상위 12편으로 그래프를 만들고 Leiden으로 13개 군집을 찾았습니다. 군집 간 코사인 거리에 1.18을 곱한 뒤 제곱근을 취해 t-SNE(perplexity 17, seed 27)를 적용하고 화면에서 점이 덜 겹치도록 간격을 조정합니다. 이 보정은 순위에 영향을 주지 않습니다. 화면에서의 거리는 유사도 순위와 다를 수 있습니다. 색은 통계 화면과 같은 세션 분류를 사용합니다.
 - src/atlas.js와 src/atlas.css가 인터랙션과 표시를 담당합니다. src/neighbors.json에 좌표와 추천 결과를 저장해 일반 빌드 시 모델이 필요하지 않습니다.
 - 논문 ID, 순서, 제목, 초록 또는 저자가 바뀌면 embed.py를 먼저 실행해 결과를 갱신하세요. 논문 데이터의 abs는 학회 원문, lang은 원문 언어, translation은 반대 언어로 옮긴 초록, brief는 요약 또는 제목 기반 설명, titleAlt는 번역 제목입니다. 초록과 번역이 모두 있는 경우만 초록을 벡터에 반영합니다.
 
 ~~~sh
-python -m pip install numpy requests scikit-learn==1.8.0 threadpoolctl
+python -m pip install numpy requests scikit-learn==1.8.0 threadpoolctl scipy igraph==1.0.0
 llama-server -m Qwen3-Embedding-0.6B-Q8_0.gguf --host 127.0.0.1 --port 18744 --embedding --pooling last -np 1 -c 8192 -b 8192 -ub 8192
 ~~~
 
-모델을 실행한 상태에서 다른 터미널로 python embed.py 를 실행합니다. KROC_EXPORT 환경 변수에 .npz 경로를 지정하면 논문 번호, 벡터, 좌표, 이웃 번호와 유사도, 초록 사용 여부도 저장합니다.
+모델을 실행한 상태에서 다른 터미널로 python embed.py 를 실행합니다. KROC_EXPORT 환경 변수에 .npz 경로를 지정하면 논문 번호, 벡터, 좌표, 군집 번호, 이웃 번호와 유사도, 초록 사용 여부도 저장합니다.
 
 ## 편집과 배포
 
