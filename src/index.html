@@ -53,7 +53,7 @@ for(const x of data){x.index=[x.id,x.name,x.kind,x.day,x.time,x.room,x.title,x.w
 const codes=[...groups.keys()];
 for(const r of new Set(data.map(x=>x.room)))$('room').add(new Option(r,r));
 for(const [s,[x]] of groups)$('session').add(new Option(s+' · '+x.name,s));
-const slides=[['hero','제22회 한국로봇종합학술대회','로봇 연구 944편을<br>한눈에 살펴보세요','구두 182편　·　포스터 762편','전체 논문 보기','all'],['award','우수논문 후보','하드웨어부터<br>인공지능까지','2월 16일　·　16편','후보 논문 보기','우수'],['aprl','비발디파크','발표장 위치를<br>미리 확인하세요','소노캄 2층 · 소노벨 타워 C 1층','실내 지도 보기','map']];
+const slides=[['hero','제22회 한국로봇종합학술대회','로봇 연구 944편을<br>한눈에 살펴보세요','구두 182편　·　포스터 762편','전체 논문 보기','all'],['award','우수논문 후보','하드웨어부터<br>인공지능까지','2월 16일　·　16편','후보 논문 보기','우수'],['aprl','비발디파크','발표장 위치를<br>미리 확인하세요','소노캄 2·3층 · 소노벨 타워 C 1층','실내 지도 보기','map']];
 function hero(v=0){slide=(slide+v+3)%3;let [img,k,t,p,b,m]=slides[slide];$('hero').innerHTML='<img alt="" src="'+arts[img]+'"><div class="main"><div class="eyebrow"><b>홍천</b>'+k+'</div><h1>'+t+'</h1><p>'+p+'</p><button class="goto" data-mode="'+m+'">'+b+ic('arrow')+'</button></div><div class="switch"><button aria-label="이전" onclick="navigate(()=>slide=(slide+2)%3,{keep:true})">'+ic('left')+'</button>'+(slide+1)+' / 3<button aria-label="다음" onclick="navigate(()=>slide=(slide+1)%3,{keep:true})">'+ic('right')+'</button></div>'}
 hero()
 $('agenda').innerHTML='<div class="row between"><h3>'+ic('clock')+' 날짜별 일정</h3><span class="sub">2027년 2월</span></div>'+['15','16','17'].map((d,i)=>{let a=data.filter(x=>x.day.endsWith(d));return '<button data-date="'+d+'"><span class="due '+(i?'later':'')+'">'+d+'일 '+['월','화','수'][i]+'</span>'+new Set(a.map(x=>x.s)).size+'개 세션<time>'+a.length+'편　›</time></button>'}).join('')+'<button data-mode="우수"><span class="due later">추천</span>우수논문 후보<time>16편　›</time></button>';
@@ -71,7 +71,7 @@ const days=['15','16','17'];
 const start=x=>minOf(x.slot.slice(0,5)),end=x=>minOf(x.slot.slice(-5));
 const at=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 const narrow=matchMedia('(max-width:900px)');
-const ballroom='소노캄 그랜드볼룸 (3F)';
+const ballroom='그랜드볼룸';
 const talks=[
  ['15','15:30~16:30','기조강연 1','김병수','로보티즈','고철에 담은 생명 - 휴머노이드의 시대를 맞이하며'],
  ['15','16:30~17:00','초청강연 1','김주형','일리노이대학교','The Illusion of Life in Robotics'],
@@ -94,13 +94,13 @@ function slot(x,pos=''){
 if(x.room===ballroom){
  const page={'기조강연':340,'특별강연':341,'초청강연':342}[x.kind.split(' ')[0]];
  const url='https://kros.org/Conference/ConferenceView.asp?AC=0&amp;CODE=CC20260604&amp;CpPage='+page;
- return `<a class="slot talk" style="${pos}" href="${url}" target="_blank" rel="noopener" title="학회 강연 안내 열기"><span class="tim"><b>${x.kind} ↗</b> ${x.slot.replace('~','–')}</span><span class="topic">${esc(x.speaker)} · ${esc(x.name)}</span><span class="venue">${esc(x.org)}${matrix?'':' · '+ballroom}</span></a>`;
+ return `<a class="slot talk" style="${pos}" href="${url}" target="_blank" rel="noopener" title="학회 강연 안내 열기"><span class="tim"><b>${x.kind} ↗</b> ${x.slot.replace('~','–')}</span><span class="topic">${esc(x.speaker)} · ${esc(x.name)}</span><span class="venue">${esc(x.org)}${matrix?'':' · <span class="roomTap" data-venue="grandballroom">소노캄 3층 그랜드볼룸 ↗</span>'}</span></a>`;
 }
 let label=x.s+' '+x.slot+' '+x.room+' '+x.name,cat=x.kind==='포스터'?'poster':x.name.includes('우수논문후보')?'best':'';
 return '<a href="#session='+x.s+'" class="slot '+cat+'" data-code="'+x.s+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" style="'+pos+'"><span class="tim"><b>'+x.s+'</b> '+x.slot.replace('~','–')+'</span><span class="topic">'+esc(matrix?(short[x.s]||x.name):x.name)+'</span><span class="venue">'+(matrix?'':'<span class="roomTap" data-venue="'+placeId(x.room)+'">'+roomName(x.room)+' ↗</span> · '+x.kind+' · ')+groups.get(x.s).length+'편'+'</span></a>'}
 let body='';
 if(matrix){
-let sizes=[],inside='',head='<div class="roomlabel">'+dow(d)+'</div>'+rooms.map(r=>r===ballroom?'<div class="roomlabel ballroom">소노캄 3F<br>그랜드볼룸</div>':'<button class="roomlabel roomTap" data-venue="'+placeId(r)+'">'+roomName(r)+' ↗</button>').join('');
+let sizes=[],inside='',head='<div class="roomlabel">'+dow(d)+'</div>'+rooms.map(r=>r===ballroom?'<button class="roomlabel roomTap ballroom" data-venue="grandballroom">소노캄 3F<br>그랜드볼룸 ↗</button>':'<button class="roomlabel roomTap" data-venue="'+placeId(r)+'">'+roomName(r)+' ↗</button>').join('');
 for(let i=0;i<marks.length-1;i++){
 let m=marks[i],diff=marks[i+1]-m,active=rows.some(x=>start(x)<=m&&end(x)>m),j=i+2;
 sizes.push(active?'minmax('+Math.max(51,Math.round(diff*1.65))+'px,auto)':'32px');
@@ -135,7 +135,7 @@ function buildStats(){
  return '<details class="stField"><summary><span>'+name+'</span><b>'+n+'편　'+pct(n)+'</b><div class="stBar"><i style="width:'+100*o/fields[0].n+'%"></i><i style="width:'+100*(n-o)/fields[0].n+'%"></i></div></summary><p>'+codes.length+'개 세션 · 구두 '+o+'편 · 포스터 '+(n-o)+'편</p>'+codes.map(line).join('')+'</details>'
  }).join('');
  const daily=days.map(d=>{let a=data.filter(t=>t.day.endsWith(d)),o=a.filter(t=>t.kind==='구두').length;return '<a class="stLink" href="#view=schedule&date=2027-02-'+d+'"><span>2월 '+d+'일 '+dow(d)+' · '+ns(a)+'세션<small>구두 '+o+'　포스터 '+(a.length-o)+'</small></span><b>'+a.length+'편 ↗</b></a>'}).join('');
- $('venues').innerHTML='<div class="statsPage"><h1>학술대회 통계</h1><p>2026. 12. 30. 공개 프로그램 기준 · 논문번호별 1편으로 집계했습니다.</p><div class="stTiles">'+tile('전체 논문',total+'편','프로그램 수록','papers')+tile('세션',ns(data)+'개',roomsList.length+'개 발표장','sessions')+tile('구두발표',oral.length+'편',ns(oral)+'개 세션 · '+pct(oral.length),'oral')+tile('포스터',poster.length+'편',ns(poster)+'개 세션 · '+pct(poster.length),'poster')+tile('우수논문 후보',aw.length+'편','구두발표에 포함','candidates')+'</div><div class="stBody"><section><h2>분야별 논문 수</h2><p>세션명 기준으로 한 번씩 분류했습니다. 학부생과 우수논문 후보는 별도 묶음입니다. 항목을 펼치면 세션별 논문을 볼 수 있습니다.</p><div class="stKey">● 구두　<span>● 포스터</span></div>'+bars+'</section><aside><section><h2>요일별 발표</h2>'+daily+'</section><section><h2>우수논문 후보</h2>'+line('TA1')+line('TA2')+'</section><section><h2>발표장별 논문 수</h2>'+roomsList.map(r=>'<a class="stLink" href="'+mapURL(r)+'"><span>'+roomName(r)+'</span><b>'+data.filter(t=>t.room===r).length+'편 ↗</b></a>').join('')+'</section></aside></div></div>'
+ $('venues').innerHTML='<div class="statsPage"><h1>학술대회 통계</h1><p>2026. 12. 30. 공개 프로그램 기준 · 논문번호별 1편으로 집계했습니다.</p><div class="stTiles">'+tile('전체 논문',total+'편','프로그램 수록','papers')+tile('세션',ns(data)+'개',paperRooms.length+'개 논문 발표장','sessions')+tile('구두발표',oral.length+'편',ns(oral)+'개 세션 · '+pct(oral.length),'oral')+tile('포스터',poster.length+'편',ns(poster)+'개 세션 · '+pct(poster.length),'poster')+tile('우수논문 후보',aw.length+'편','구두발표에 포함','candidates')+'</div><div class="stBody"><section><h2>분야별 논문 수</h2><p>세션명 기준으로 한 번씩 분류했습니다. 학부생과 우수논문 후보는 별도 묶음입니다. 항목을 펼치면 세션별 논문을 볼 수 있습니다.</p><div class="stKey">● 구두　<span>● 포스터</span></div>'+bars+'</section><aside><section><h2>요일별 발표</h2>'+daily+'</section><section><h2>우수논문 후보</h2>'+line('TA1')+line('TA2')+'</section><section><h2>발표장별 논문 수</h2>'+paperRooms.map(r=>'<a class="stLink" href="'+mapURL(r)+'"><span>'+roomName(r)+'</span><b>'+data.filter(t=>t.room===r).length+'편 ↗</b></a>').join('')+'</section></aside></div></div>'
 }
 
 function render(){
@@ -144,7 +144,7 @@ const mapOpen=mode==='stats'||mode==='map'||mode==='site';
  $('venues').hidden=!mapOpen;
  if(mapOpen){for(const e of document.querySelectorAll('#intro,#timetable,.heading,.tabs,main>.note,#list'))e.hidden=true;
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('star').classList.remove('mark');$('saved').textContent=saved.size;
- shown=mode==='map'?data.filter(t=>t.room===vroom):data;$('csv').disabled=false;$('csv').title='발표 CSV 다운로드';mode==='stats'?buildStats():buildMap();return}
+ shown=mode==='map'?data.filter(t=>t.room===vroom):data;$('csv').disabled=mode==='map'&&isGrand();$('csv').title='발표 CSV 다운로드';mode==='stats'?buildStats():buildMap();return}
  const isTable=mode==='home'&&!terms.length&&!$('session').value&&grid&&!day&&!$('room').value&&!$('kind').value;
 $('timetable').hidden=!isTable;if(isTable)schedule();$('csv').title=isTable?dow(tday)+' 발표 CSV 다운로드':'검색 결과 CSV 다운로드';
 for(const el of document.querySelectorAll('.heading,.tabs,main>.note,#list'))el.hidden=isTable;
@@ -173,23 +173,28 @@ $('list').innerHTML=html||'<div class="empty">'+(mode==='star'?'하트를 눌러
 $('count').innerHTML=(terms.length?'검색 결과':mode==='star'?'관심 발표':mode==='lab'?'APRL 논문':mode==='우수'?'우수논문 후보':cards?'세션 둘러보기':'논문 목록')+'<span class="count">'+n+'개 세션 · '+shown.length+'편</span>';
 $('csv').disabled=!shown.length}
 const places={'다이아몬드':['diamond','소노캄 2층','중앙 통로에서 루비 Ⅰ 옆에 있는 가장 큰 발표장입니다. 포스터 발표 10개 세션이 열립니다.'],'루비I':['ruby1','소노캄 2층','다이아몬드와 엘리베이터 사이에 있는 발표장입니다.'],'루비II':['ruby2','소노캄 2층','중앙 통로 끝쪽에 있습니다. 사파이어 Ⅰ과 같은 쪽 통로에서 찾으세요.'],'사파이어I':['sapphire1','소노캄 2층','사파이어 두 방 중 루비 Ⅱ에 가까운 쪽입니다.'],'사파이어II':['sapphire2','소노캄 2층','사파이어 Ⅰ 바로 옆으로, 다이아몬드 쪽에 더 가깝습니다.'],'라일락I':['lilac1','소노벨 타워 C 1층','로즈 Ⅰ에서 라일락 Ⅱ를 지나면 복도 끝에 라일락 Ⅰ이 있습니다.'],'라일락II':['lilac2','소노벨 타워 C 1층','로즈 Ⅰ과 라일락 Ⅰ 사이에 있습니다.']};
+const paperRooms=Object.keys(places);
+places[ballroom]=['grandballroom','소노캄 3층','3층 에스컬레이터 앞에 있습니다. 공식 도면의 1번과 2번이 그랜드볼룸 Ⅰ·Ⅱ입니다.'];
 const roomsList=Object.keys(places),roomName=r=>r.replace(/(I+)$/,' $1'),placeId=r=>places[r]?.[0]||'',fromId=id=>roomsList.find(r=>placeId(r)===id)||'';
 let vroom='다이아몬드',angle=-13,flat=false,zoom=1;
 function mapBtn(r){return '<button class="roomTap" data-venue="'+placeId(r)+'" title="3D 지도에서 위치 보기">'+roomName(r)+' ↗</button>'}
 function mapURL(r){return '#view=map'+(r?'&hall='+placeId(r):'')}
 function siteIndex(){
- return '<div class="directory">'+[['시간표',...days.map(d=>['2월 '+d+'일 '+dow(d),'#view=schedule&date=2027-02-'+d])],['발표 찾기',['학술대회 통계','#view=stats'],['전체 세션','#view=sessions'],['전체 논문','#view=papers'],['구두발표','#view=oral'],['포스터발표','#view=poster'],['우수논문 후보','#view=candidates'],['관심 발표','#view=favorites']],['소노캄 2층',...roomsList.slice(0,5).map(r=>[roomName(r),mapURL(r)])],['소노벨 타워 C 1층',...roomsList.slice(5).map(r=>[roomName(r),mapURL(r)])]].map(([h,...a])=>'<section><h3>'+h+'</h3>'+a.map(([title,url])=>'<a href="'+url+'">'+title+' ↗</a>').join('')+'</section>').join('')+'</div>'
+ return '<div class="directory">'+[['시간표',...days.map(d=>['2월 '+d+'일 '+dow(d),'#view=schedule&date=2027-02-'+d])],['발표 찾기',['학술대회 통계','#view=stats'],['전체 세션','#view=sessions'],['전체 논문','#view=papers'],['구두발표','#view=oral'],['포스터발표','#view=poster'],['우수논문 후보','#view=candidates'],['관심 발표','#view=favorites']],['소노캄',...roomsList.slice(0,5).map(r=>['2층 · '+roomName(r),mapURL(r)]),['3층 · '+ballroom,mapURL(ballroom)]],['소노벨 타워 C 1층',...paperRooms.slice(5).map(r=>[roomName(r),mapURL(r)])]].map(([h,...a])=>'<section><h3>'+h+'</h3>'+a.map(([title,url])=>'<a href="'+url+'">'+title+' ↗</a>').join('')+'</section>').join('')+'</div>'
 }
-const venueMedia=__MEDIA__,dimensions=[[646,275,722,330,286],[597,275,632,330,150],[496,214,555,244,124],[582,185,610,226,81],[611,185,639,226,81],[795,348,919,414,116],[692,348,795,414,91]];
+const venueMedia=__MEDIA__,dimensions=[[646,275,722,330,286],[597,275,632,330,150],[496,214,555,244,124],[582,185,610,226,81],[611,185,639,226,81],[795,348,919,414,116],[692,348,795,414,91],[461,82,653,230,1504]];
 let photoMode=false,gl,world,cam,modelKey,markers,failed=false;
 const isC=()=>vroom.startsWith('라일락'),hallIndex=()=>roomsList.indexOf(vroom);
+const isGrand=()=>vroom===ballroom;
+const sameFloor=i=>places[roomsList[i]][1]===places[vroom][1];
+const planImage=()=>venueMedia[isGrand()?11:isC()?9:8];
 function buildMap(){
  const overview=mode==='site',lilac=isC(),building=overview?'홍천 비발디파크':places[vroom][1],a=allSessions.filter(x=>x.room===vroom);
- const tabs=[['','단지 배치'],['다이아몬드','소노캄 2층'],['라일락I','소노벨 타워 C 1층']];
- const cards=a.map(x=>'<a href="#session='+x.s+'" data-code="'+x.s+'"><small>'+when(x)+'　'+x.slot+'　·　'+x.s+'</small>'+esc(x.name)+'</a>').join('');
+ const tabs=[['','단지 배치'],['다이아몬드','소노캄 2층'],[ballroom,'소노캄 3층'],['라일락I','소노벨 타워 C 1층']];
+ const cards=isGrand()?talks.map(x=>`<a href="#view=schedule&date=2027-02-${x.day}"><small>2.${x.day} (${dow(x.day)}) · ${x.slot} · ${x.kind}</small>${x.speaker} · ${esc(x.name)}</a>`).join(''):a.map(x=>'<a href="#session='+x.s+'" data-code="'+x.s+'"><small>'+when(x)+'　'+x.slot+'　·　'+x.s+'</small>'+esc(x.name)+'</a>').join('');
  const tools=overview?'':'<div class="mapTools"><strong>'+building+'</strong><div class="mapButtons">'+(!photoMode&&!flat&&!failed?'<button data-rotate="-20" aria-label="왼쪽 회전">↶</button><button data-rotate="20" aria-label="오른쪽 회전">↷</button><button data-zoom="-1" aria-label="축소">−</button><button data-zoom="1" aria-label="확대">＋</button><button id="center">초기화</button>':'')+['3D','공식 도면','실제 사진'].map((t,i)=>'<button data-display="'+i+'" class="'+((photoMode?2:flat?1:0)===i?'active':'')+'">'+t+'</button>').join('')+'</div></div>';
  const sources='<div class="mapSources">자료　<a target="_blank" rel="noopener" href="https://www.sonohotelsresorts.com/complex_vp/guidemap">공식 단지 지도 ↗</a><a target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/SCPPR.SCPPR000.dp/dmparse.dm?localCode=1&resortCode=1">소노호텔앤리조트 행사장 도면·사진 ↗</a></div>';
- $('venues').innerHTML='<div class="mapTitle"><h1>'+(overview?'사이트맵':'3D 실내 지도')+'</h1><span class="sub">강원 홍천군 서면 한치골길 262　·　비발디파크</span></div><div class="levels">'+tabs.map(([r,n],i)=>'<button data-venue="'+placeId(r)+'" class="'+((overview?0:lilac?2:1)===i?'on':'')+'">'+n+'</button>').join('')+'</div><div class="miniRooms">'+roomsList.map(r=>'<button data-venue="'+placeId(r)+'" class="'+(!overview&&r===vroom?'on':'')+'">'+roomName(r)+'</button>').join('')+'</div><div class="mapColumns"><div class="scene">'+tools+'<div id="model"></div><div class="mapCaption">'+(overview?'공식 배치를 참고한 AI 조감도 · 실제 항공사진과 차이가 있습니다. 건물을 눌러 실내로 이동하세요.':photoMode?roomName(vroom)+' · 소노호텔앤리조트 제공 사진 · 행사 당일 좌석 배치는 달라질 수 있습니다.':flat?'공식 층별 도면 · '+roomName(vroom)+' '+(lilac?hallIndex()-3:hallIndex()+1)+'번　<a style="color:#74ffe8" target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/cimage/we/Mice/conference/'+(lilac?1663:1671)+'">전체 도면 ↗</a>':failed?'3D를 지원하지 않는 환경입니다. 공식 도면으로 표시합니다.':'좌우 드래그로 회전 · 발표장 이름으로 선택 · 공식 도면을 바탕으로 재구성한 모형으로 가구와 마감은 예시입니다.')+'</div></div><aside class="mapAside">'+(overview?'<span class="tag plan">행사장 2곳 · 발표장 7개</span><h2>비발디파크</h2><h3>소노캄 · 2층</h3><p>다이아몬드, 루비 Ⅰ·Ⅱ, 사파이어 Ⅰ·Ⅱ</p><button class="btn" data-venue="diamond">소노캄 실내 보기 →</button><h3>소노벨 · 타워 C 1층</h3><p>라일락 Ⅰ·Ⅱ</p><button class="btn" data-venue="lilac1">타워 C 실내 보기 →</button>':'<span class="tag live">'+building+'　·　'+dimensions[hallIndex()][4]+' m²</span><h2>'+roomName(vroom)+'</h2><p>'+places[vroom][2]+'</p><button class="miniPhoto" data-display="'+(photoMode?1:2)+'"><img src="'+(photoMode?venueMedia[lilac?8:7]:venueMedia[hallIndex()])+'"><span>'+(photoMode?'공식 도면':'실제 사진')+' 확대 ↗</span></button><h3>이 방의 세션 · '+a.length+'개</h3><div class="scheduleLinks">'+cards+'</div><a href="#view=papers&room='+encodeURIComponent(vroom)+'" class="btn">이 방의 논문 '+data.filter(t=>t.room===vroom).length+'편 보기 →</a>')+'</aside></div>'+sources+(overview?'<h2>페이지 바로가기</h2>'+siteIndex():'');
+ $('venues').innerHTML='<div class="mapTitle"><h1>'+(overview?'사이트맵':'3D 실내 지도')+'</h1><span class="sub">강원 홍천군 서면 한치골길 262　·　비발디파크</span></div><div class="levels">'+tabs.map(([r,n],i)=>'<button data-venue="'+placeId(r)+'" class="'+((overview?0:lilac?3:isGrand()?2:1)===i?'on':'')+'">'+n+'</button>').join('')+'</div><div class="miniRooms">'+roomsList.map(r=>'<button data-venue="'+placeId(r)+'" class="'+(!overview&&r===vroom?'on':'')+'">'+roomName(r)+'</button>').join('')+'</div><div class="mapColumns"><div class="scene">'+tools+'<div id="model"></div><div class="mapCaption">'+(overview?'공식 배치를 참고한 AI 조감도 · 실제 항공사진과 차이가 있습니다. 건물을 눌러 실내로 이동하세요.':photoMode?roomName(vroom)+' · 소노호텔앤리조트 제공 사진 · 행사 당일 좌석 배치는 달라질 수 있습니다.':flat?'공식 층별 도면 · '+roomName(vroom)+' '+(isGrand()?'1·2':lilac?hallIndex()-3:hallIndex()+1)+'번　<a style="color:#74ffe8" target="_blank" rel="noopener" href="https://mice.sonohotelsresorts.com/cimage/we/Mice/conference/'+(isGrand()?1666:lilac?1663:1671)+'">전체 도면 ↗</a>':failed?'3D를 지원하지 않는 환경입니다. 공식 도면으로 표시합니다.':'좌우 드래그로 회전 · 발표장 이름으로 선택 · 공식 도면을 바탕으로 재구성한 모형으로 가구와 마감은 예시입니다.')+'</div></div><aside class="mapAside">'+(overview?'<span class="tag plan">행사장 2곳 · 발표장 8개</span><h2>비발디파크</h2><h3>소노캄 · 2층</h3><p>다이아몬드, 루비 Ⅰ·Ⅱ, 사파이어 Ⅰ·Ⅱ</p><button class="btn" data-venue="diamond">2층 실내 보기 →</button><h3>소노캄 · 3층</h3><button class="btn" data-venue="grandballroom">그랜드볼룸 보기 →</button><h3>소노벨 · 타워 C 1층</h3><p>라일락 Ⅰ·Ⅱ</p><button class="btn" data-venue="lilac1">타워 C 실내 보기 →</button>':'<span class="tag live">'+building+'　·　'+dimensions[hallIndex()][4]+' m²</span><h2>'+roomName(vroom)+'</h2><p>'+places[vroom][2]+'</p><button class="miniPhoto" data-display="'+(photoMode?1:2)+'"><img src="'+(photoMode?planImage():venueMedia[hallIndex()])+'"><span>'+(photoMode?'공식 도면':'실제 사진')+' 확대 ↗</span></button><h3>'+(isGrand()?'주요 강연 · '+talks.length+'건':'이 방의 세션 · '+a.length+'개')+'</h3><div class="scheduleLinks">'+cards+'</div>'+(isGrand()?'':'<a href="#view=papers&room='+encodeURIComponent(vroom)+'" class="btn">이 방의 논문 '+data.filter(t=>t.room===vroom).length+'편 보기 →</a>'))+'</aside></div>'+sources+(overview?'<h2>페이지 바로가기</h2>'+siteIndex():'');
  paint();
  let start=null,drag=false,model=$('model');
  if(overview||flat||photoMode||failed)return;
@@ -201,17 +206,17 @@ function visitRoom(id){let stay=id&&mode==='map',wasFlat=stay&&flat,wasPhoto=sta
 function saveCamera(){activeHash=makeHash();history.replaceState(history.state,'',activeHash)}
 function paint(){
  const box=$('model');if(!box||box.offsetWidth===0)return;
- if(mode==='site'){box.innerHTML='<div class="campus"><img alt="비발디파크 단지 AI 조감도" src="'+venueMedia[9]+'"><svg viewBox="0 0 760 507"><polygon data-venue="diamond" points="222,121 276,69 462,65 495,110 474,161 375,151 258,209 222,181"/><polygon data-venue="lilac1" points="123,375 279,220 342,207 363,229 363,328 195,466 122,430"/></svg><span class="landmark" style="left:85%;top:11%">오션월드</span><span class="landmark" style="left:72%;top:51%">주차장</span><span class="landmark" style="left:62%;top:86%">스키장</span><button class="pin" data-venue="diamond" style="left:45%;top:30%">소노캄 · 2F ↗</button><button class="pin" data-venue="lilac1" style="left:34%;top:69%">소노벨 타워 C · 1F ↗</button></div>';return}
+ if(mode==='site'){box.innerHTML='<div class="campus"><img alt="비발디파크 단지 AI 조감도" src="'+venueMedia[10]+'"><svg viewBox="0 0 760 507"><polygon data-venue="diamond" points="222,121 276,69 462,65 495,110 474,161 375,151 258,209 222,181"/><polygon data-venue="lilac1" points="123,375 279,220 342,207 363,229 363,328 195,466 122,430"/></svg><span class="landmark" style="left:85%;top:11%">오션월드</span><span class="landmark" style="left:72%;top:51%">주차장</span><span class="landmark" style="left:62%;top:86%">스키장</span><button class="pin" data-venue="diamond" style="left:45%;top:30%">소노캄 · 2F ↗</button><button class="pin" data-venue="grandballroom" style="left:45%;top:14%">소노캄 · 3F ↗</button><button class="pin" data-venue="lilac1" style="left:34%;top:69%">소노벨 타워 C · 1F ↗</button></div>';return}
  if(photoMode){box.innerHTML='<img class="photoView" alt="'+roomName(vroom)+' 내부" src="'+venueMedia[hallIndex()]+'">';return}
  if(flat||failed){
- const c=isC(),[x,y,w,h]=c?[406,56,576,445]:[386,118,422,322];
- box.innerHTML='<div class="planWrap" style="aspect-ratio:'+w+'/'+h+'"><div class="floorplan" style="position:absolute;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%;width:'+108400/w+'%"><img alt="공식 도면" src="'+venueMedia[c?8:7]+'"></div>'+dimensions.map(([a,b,d,e],i)=>(i>=5)!==c?'':'<button aria-label="'+roomName(roomsList[i])+'" data-venue="'+placeId(roomsList[i])+'" class="hit '+(hallIndex()===i?'sel':'')+'" style="left:'+(a-x)*100/w+'%;top:'+(b-y)*100/h+'%;width:'+(d-a)*100/w+'%;height:'+(e-b)*100/h+'%"></button>').join('')+'</div>';return}
+ const c=isC(),[x,y,w,h]=isGrand()?[250,40,590,455]:c?[406,56,576,445]:[386,118,422,322];
+ box.innerHTML='<div class="planWrap" style="aspect-ratio:'+w+'/'+h+'"><div class="floorplan" style="position:absolute;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%;width:'+108400/w+'%"><img alt="공식 도면" src="'+planImage()+'"></div>'+dimensions.map(([a,b,d,e],i)=>!sameFloor(i)?'':'<button aria-label="'+roomName(roomsList[i])+'" data-venue="'+placeId(roomsList[i])+'" class="hit '+(hallIndex()===i?'sel':'')+'" style="left:'+(a-x)*100/w+'%;top:'+(b-y)*100/h+'%;width:'+(d-a)*100/w+'%;height:'+(e-b)*100/h+'%"></button>').join('')+'</div>';return}
  if(!gl){try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;gl.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)))}catch{failed=true;buildMap();return}}
  if(modelKey!==vroom){createFloor();modelKey=vroom}
  if(!box.contains(gl.domElement)){box.replaceChildren(gl.domElement);markers.forEach(m=>box.append(m.el))}
- const w=box.clientWidth,h=Math.round(w*(w<540?.92:.69)),c=isC(),theta=angle*Math.PI/180,dist=(c?535:277)*(1+Math.max(0,Math.abs(Math.sin(theta))-.32)*.21)/zoom;
+ const w=box.clientWidth,h=Math.round(w*(w<540?.92:.69)),c=isC(),theta=angle*Math.PI/180,dist=(isGrand()?395:c?535:277)*(1+Math.max(0,Math.abs(Math.sin(theta))-.32)*.21)/zoom;
  gl.setSize(w,h,false);cam=new THREE.OrthographicCamera(-dist/2,dist/2,dist*h/w/2,-dist*h/w/2,.1,2600);
- const [ax,az,bx,bz]=dimensions[hallIndex()],f=Math.max(0,zoom-1)*1.4,tx=(c?710:610)*(1-f)+f*(ax+bx)/2,tz=(c?300:275)*(1-f)+f*(az+bz)/2;
+ const [ax,az,bx,bz]=dimensions[hallIndex()],f=Math.max(0,zoom-1)*1.4,tx=(isGrand()?595:c?710:610)*(1-f)+f*(ax+bx)/2,tz=(isGrand()?190:c?300:275)*(1-f)+f*(az+bz)/2;
  cam.position.set(tx+550*Math.sin(theta),690,tz+550*Math.cos(theta));cam.lookAt(tx,0,tz);cam.updateMatrixWorld();gl.render(world,cam);
  const used=[];
  for(let m of [...markers].sort((a,b)=>b.priority-a.priority)){
@@ -224,10 +229,10 @@ function paint(){
 }
 window.addEventListener('resize',()=>{if(mode==='map'&&!flat&&!photoMode)paint()});
 function createFloor(){
-const T=THREE,c=isC(),k=c?2:1;
+const T=THREE,c=isC(),k=isGrand()?2.4:c?2:1;
 if(world)world.traverse(m=>{m.shadow?.dispose();m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();m.dispose?.()});
 world=new T.Scene();markers=[];
-world.add(new T.HemisphereLight(0xfff6eb,0xbec9db,1.9));let sun=new T.DirectionalLight(0xfff5df,2.1);sun.position.set(-300,550,160);sun.target.position.set(c?708:610,0,c?290:275);sun.position.add(sun.target.position);world.add(sun.target);sun.castShadow=true;let rad=155*k;Object.assign(sun.shadow.camera,{left:-rad,right:rad,top:rad,bottom:-rad,far:1200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00014;sun.shadow.normalBias=.13*k;world.add(sun);
+world.add(new T.HemisphereLight(0xfff6eb,0xbec9db,1.9));let sun=new T.DirectionalLight(0xfff5df,2.1);sun.position.set(-300,550,160);sun.target.position.set(c?708:610,0,isGrand()?190:c?290:275);sun.position.add(sun.target.position);world.add(sun.target);sun.castShadow=true;let rad=155*k;Object.assign(sun.shadow.camera,{left:-rad,right:rad,top:rad,bottom:-rad,far:1200});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00014;sun.shadow.normalBias=.13*k;world.add(sun);
 const batches={},unit=new T.Object3D();
 function add(x,z,y,w,d,h,color,type='box',rot=0){
  unit.position.set(x,y,z);unit.rotation.set(0,rot,0);unit.scale.set(w,h,d);unit.updateMatrix();
@@ -255,7 +260,13 @@ function support(a,b,x,z,name){
  rect(a,b,x,z,1*k,2*k,0xa99b8b);edge(a,b,x,b+k);edge(a,b,a+k,z);edge(x-k,b,x,z);edge(a,z-k,x,z,3);
  if(name)tag((a+x)/2,(z+b)/2,name)
 }
-if(c){
+if(isGrand()){
+ base(461,82,653,230);base(493,230,661,262);base(548,262,746,299);base(653,199,722,262);
+ support(661,262,746,299,'에메랄드');support(680,229,719,260,'화장실');
+ for(let j=0;j<18;j++)rect(578+j*3,261,581+j*3,280,j*.42,.84*j+.15,0x888890);
+ edge(578,260,632,262,4);edge(578,280,632,282,4);tag(605,270,'에스컬레이터');
+ plant(506,245);plant(650,247);edge(548,297,661,299,3)
+}else if(c){
  base(490,141,691,348);base(690,245,922,414);base(583,347,692,467);
  support(691,245,849,325,'크리스탈볼룸');support(850,248,920,325);support(640,348,692,466,'로즈 I');support(635,264,690,329,'화장실');support(532,264,560,329,'승강기');
  for(let j=0;j<12;j++)rect(562,265+j*5,586,270+j*5,.6*j,1.3*j+.1,0xafaaa2);
@@ -269,8 +280,8 @@ if(c){
  plant(567,250);plant(654,232);plant(706,268);plant(640,362);edge(720,228,722,275);edge(526,277,597,278,3);edge(526,245,527,278,3)
 }
 dimensions.forEach(([a,b,x,z],i)=>{
- if((i>=5)!==c)return;
- const W=x-a,D=z-b,X=(x+a)/2,Z=(z+b)/2,active=i===hallIndex(),purple=i===0||i===3||i===4,sapp=i===3||i===4,reverse=i===2||sapp,s=reverse?-1:1;
+ if(!sameFloor(i))return;
+ const W=x-a,D=z-b,X=(x+a)/2,Z=(z+b)/2,active=i===hallIndex(),purple=i===0||i===3||i===4,sapp=i===3||i===4,reverse=isGrand()||i===2||sapp,s=reverse?-1:1;
  const at=(dx,dz,y,w,d,h,col,t)=>add(X+dx*k,reverse?z-dz*k:b+dz*k,y*k,w*k,d*k,h*k,col,t);
  const mat=sapp?0x576774:i===0?0x6d676a:0x776e65;
  rect(a,b,x,z,.21*k,.35*k,mat);
@@ -291,7 +302,10 @@ dimensions.forEach(([a,b,x,z],i)=>{
  at(u,v,.64,1.9,1.9,.43,0x403633,'round');at(u,v,1.35,1.65,1.65,1.24,purple?0xf3eee1:0x46302b,'round');
  add(X+(u+.72*dx)*k,reverse?z-(v+.72*dz)*k:b+(v+.72*dz)*k,2.45*k,1.75*k,.42*k,2.6*k,purple?0xfff9ed:0x593b2d,'box',s*r)
  }
- if(i===0||i===5){
+ if(isGrand()){
+ for(let v=6;v<D/k-7;v+=3.6)
+  for(let side of [-1,1])for(let u=3;u<W/(2*k)-3;u+=2.35)chair(side*u,v,Math.PI);
+ }else if(i===0||i===5){
  let n=i===0?5:4,m=i===0?3:2;
  for(let j=0;j<n;j++)for(let l=0;l<m;l++){
  let u=(j-(n-1)/2)*W/k/n,v=7+l*(D/k-9)/m;

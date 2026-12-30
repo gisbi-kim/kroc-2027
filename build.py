@@ -7,7 +7,7 @@ def uri(path,mime):
     return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
 assets=root/'assets'
 art={p.stem:uri(p,'image/svg+xml') for p in sorted((assets/'art').glob('*.svg'))}
-files=['room'+i+'.webp' for i in ['12','14','15','16','17','06','07']]+['room12storeLevelMap.jpg','room06storeLevelMap.jpg','aerial.webp']
+files=['room'+i+'.webp' for i in ['12','14','15','16','17','06','07']]+['room09.jpg','room12storeLevelMap.jpg','room06storeLevelMap.jpg','aerial.webp','room09storeLevelMap.jpg']
 media=[uri(assets/f,'image/jpeg' if f.endswith('jpg') else 'image/webp') for f in files]
 papers=json.loads(read('src/papers.json'))
 assert len({p['id'] for p in papers})==len(papers)
