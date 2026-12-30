@@ -4,6 +4,8 @@
 
 한국로봇종합학술대회 비공식 탐색기. 2026년 12월 30일 [학회 프로그램](https://kros.org/Session/SessionView.asp?cNO=105) 기준 944편, 36개 세션. 초록 본문 401편을 포함합니다. 분야는 세션명을 바탕으로 묶었으며 공식 투고 분류나 채택률을 나타내지 않습니다.
 
+시간표에는 2026년 12월 30일 학회가 공개한 [기조강연](https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260604&CpPage=340) 2건, [초청강연](https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260604&CpPage=342) 9건, [특별강연](https://kros.org/Conference/ConferenceView.asp?AC=0&CODE=CC20260604&CpPage=341) 1건을 함께 표시합니다. src/index.html의 talks에서 관리하며 논문 통계와 CSV에는 포함하지 않습니다.
+
 ## 편집과 배포
 
 Python 3.10 이상에서 추가 패키지 없이 빌드할 수 있습니다.
